@@ -13,7 +13,7 @@
 <tr>
 <td align="center" valign="top"><img src="screen-4-envoi.png" width="230" alt="Envoi en cours"><br><b>Ça part en direct</b><br><sub>La ligne s'anime pendant l'envoi, et le fichier apparaît sur l'autre iPhone en quelques secondes.</sub></td>
 <td align="center" valign="top"><img src="screen-5-iphone.png" width="230" alt="Choix de l'iPhone"><br><b>Chaque iPhone a son nom</b><br><sub>Tu choisis une fois quel iPhone tu tiens, et tu sais toujours d'où vient chaque fichier.</sub></td>
-<td align="center" valign="top"><br><br><br><b>Et aussi</b><br><sub>Des dossiers pour ranger tes envois (Beats, Taf…), un lecteur de musique avec forme d'onde et lecture à la suite, une intro animée au lancement, une vraie icône sur l'écran d'accueil, l'ouverture en plein écran, et le partage iOS pour enregistrer dans Fichiers ou Photos.</sub></td>
+<td align="center" valign="top"><br><br><br><b>Et aussi</b><br><sub>Une to-do list synchronisée, tes applis Bus 43 et Latif en onglets, des notifications quand l'autre iPhone envoie quelque chose, Des dossiers pour ranger tes envois (Beats, Taf…), un lecteur de musique avec forme d'onde et lecture à la suite, une intro animée au lancement, une vraie icône sur l'écran d'accueil, l'ouverture en plein écran, et le partage iOS pour enregistrer dans Fichiers ou Photos.</sub></td>
 </tr>
 </table>
 

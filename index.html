@@ -148,8 +148,75 @@ header .dot{color:#fff}
 .pbtn #pPlay{width:54px;height:54px;background:var(--pink)}
 .pbtn #pPlay svg{fill:#fff;width:26px;height:26px}
 .pbtn #pClose svg{width:18px;height:18px;fill:var(--mut)}
-body.hasp .hist{padding-bottom:calc(190px + env(safe-area-inset-bottom))}
-body.hasp .toast{bottom:calc(170px + env(safe-area-inset-bottom))}
+body.hasp .view{padding-bottom:calc(260px + env(safe-area-inset-bottom))}
+body.hasp .toast{bottom:calc(240px + env(safe-area-inset-bottom))}
+
+/* onglets */
+:root{--tb:64px}
+.view{padding-bottom:calc(var(--tb) + 40px + env(safe-area-inset-bottom))}
+.view[hidden]{display:none!important}
+.hist{padding-bottom:0}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:9;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));height:calc(var(--tb) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:rgba(20,3,26,.94);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid var(--rule)}
+.tabbar button{position:relative;background:none;border-radius:0;min-height:0;padding:6px 2px 0;display:grid;justify-items:center;align-content:center;gap:3px;font-size:11px;font-weight:600;color:var(--mut)}
+.tabbar svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button[aria-current=page]{color:var(--ink)}
+.tabbar button[aria-current=page] svg{stroke:var(--pink)}
+.tabbar .dotn{position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--pink);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.tabbar .dotn:empty{display:none}
+.player{bottom:calc(var(--tb) + 10px + env(safe-area-inset-bottom))}
+.toast{bottom:calc(var(--tb) + 18px + env(safe-area-inset-bottom))}
+.appview{position:fixed;left:0;right:0;top:var(--hh,72px);bottom:calc(var(--tb) + env(safe-area-inset-bottom));padding:0}
+body.hasp .appview{bottom:calc(var(--tb) + 170px + env(safe-area-inset-bottom))}
+.appview iframe{display:block;width:100%;height:100%;border:0;background:var(--bg)}
+.appacts{display:flex;gap:8px}
+.appacts[hidden]{display:none}
+.appacts a,.appacts button{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:rgba(20,3,26,.75);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:13px;font-weight:600;text-decoration:none;border:1px solid rgba(255,255,255,.15)}
+.appset{padding:40px 16px;display:grid;gap:12px}
+.appset h2{font-size:30px}
+.appset p{color:var(--mut);margin:0}
+.appset form{display:flex;gap:8px}
+.appset input{flex:1;font-size:16px;border:2px solid var(--rule);border-radius:14px;padding:0 14px;min-height:48px;background:var(--bg)}
+.appset button{background:var(--pink);color:#fff}
+
+/* tâches */
+.tdhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:24px;flex-wrap:wrap}
+.tdhead h2{font-size:34px}
+.tdform{display:grid;gap:10px;margin-top:16px;padding:14px;border-radius:20px;background:var(--card)}
+.tdform .row{display:flex;gap:8px}
+.tdform input[type=text]{flex:1;font-size:16px;border:2px solid var(--rule);border-radius:14px;padding:0 14px;min-height:48px;background:var(--bg)}
+.tdform button[type=submit]{background:var(--pink);color:#fff}
+.when{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.when button{flex:none;min-height:36px;font-size:14px;padding:0 14px;background:var(--bg)}
+.when button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.when label{position:relative;flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:var(--bg);font-size:14px;font-weight:600;cursor:pointer}
+.when label.on{background:var(--ink);color:var(--bg)}
+.when input[type=date]{position:absolute;inset:0;opacity:0;width:100%}
+.tgroup{margin-top:24px}
+.tgroup h3{font-size:14px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:8px;color:var(--gc,var(--ink))}
+.tgroup h3 small{color:var(--mut);font-weight:600}
+.task{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.chk{flex:none;width:30px;height:30px;min-height:0;padding:0;border-radius:50%;border:2.5px solid var(--mut);background:none;display:grid;place-items:center}
+.chk svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.task.done .chk{background:var(--pink);border-color:var(--pink)}
+.task.done .chk svg{opacity:1}
+.ttxt{flex:1;display:grid;overflow-wrap:anywhere}
+.ttxt span{font-size:16px}
+.ttxt small{font-size:13px;color:var(--mut)}
+.ttxt small.late{color:var(--red);font-weight:600}
+.task.done .ttxt span{text-decoration:line-through;color:var(--mut)}
+.tdel{flex:none;width:40px;height:40px;min-height:0;padding:0;background:none;color:var(--mut);font-size:22px;line-height:1}
+.donebox{margin-top:28px}
+.donebox summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--mut);list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.donebox summary button{min-height:36px;font-size:13px;background:none;color:var(--mut)}
+.tdempty{padding:40px 0 10px;text-align:center;color:var(--mut)}
+.tdempty b{display:block;color:var(--ink);font-size:20px;margin-bottom:4px}
+
+/* notifications */
+.notifcard{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 12px 12px 16px;border-radius:16px;background:var(--card);border:1px solid var(--rule);font-size:14px}
+.notifcard span{flex:1}
+.notifcard button{background:var(--pink);color:#fff;min-height:40px;font-size:14px}
+.notifcard .x{background:none;color:var(--mut);padding:0 8px}
+.sheet .notif{text-align:center;background:var(--card)}
 
 /* feuille + toast */
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:9}
@@ -200,9 +267,11 @@ body.hasp .toast{bottom:calc(170px + env(safe-area-inset-bottom))}
 <div id="app" hidden>
 <header><div class="wrap">
   <h1>dilo<span class="dot">.</span></h1>
+  <div class="appacts" id="appActs" hidden><button type="button" id="appReload">Recharger</button><a id="appOpen" href="#" target="_blank" rel="noopener">Ouvrir à part</a></div>
   <button class="chip" id="devBtn" type="button"><i></i><span id="devName">Choisir cet iPhone</span></button>
 </div></header>
 
+<main class="view" id="v-transferts">
 <section class="hero"><div class="wrap">
   <svg class="lineSvg" id="lineSvg" viewBox="0 0 600 110" aria-hidden="true">
     <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#fd3b3f"/><stop offset=".5" stop-color="#fc1759"/><stop offset="1" stop-color="#7b2fd6"/></linearGradient></defs>
@@ -226,6 +295,7 @@ body.hasp .toast{bottom:calc(170px + env(safe-area-inset-bottom))}
       <button type="submit">Envoyer</button>
     </form>
     <div class="queue" id="queue"></div>
+    <div class="notifcard" id="notifCard" hidden><span>Sois prévenu sur l'autre iPhone quand tu envoies quelque chose.</span><button type="button" id="notifOn">Activer</button><button type="button" class="x" id="notifX" aria-label="Plus tard">✕</button></div>
   </div>
 </div></section>
 
@@ -237,6 +307,25 @@ body.hasp .toast{bottom:calc(170px + env(safe-area-inset-bottom))}
   <div class="newbar" id="newbar"><span id="newTxt"></span><button type="button" id="seenAll">Vu ✓</button></div>
   <div id="list"><p class="empty">Chargement…</p></div>
 </div></section>
+</main>
+
+<main class="view" id="v-taches" hidden><div class="wrap">
+  <div class="tdhead"><h2>Tâches</h2><span class="stats" id="tdStats"></span></div>
+  <form class="tdform" id="tdForm">
+    <div class="row"><input type="text" id="tdIn" maxlength="200" placeholder="Ajouter une tâche…" aria-label="Nouvelle tâche" autocomplete="off"><button type="submit">Ajouter</button></div>
+    <div class="when" id="tdWhen">
+      <button type="button" data-w="none" aria-pressed="true">Sans date</button>
+      <button type="button" data-w="today" aria-pressed="false">Aujourd'hui</button>
+      <button type="button" data-w="tomorrow" aria-pressed="false">Demain</button>
+      <label id="tdDateL">Choisir une date<input type="date" id="tdDate" aria-label="Date"></label>
+    </div>
+  </form>
+  <div id="tdList"><p class="tdempty">Chargement…</p></div>
+</div></main>
+
+<div id="appviews"></div>
+
+<nav class="tabbar" id="tabbar" aria-label="Sections"></nav>
 </div>
 
 <div class="ov" id="ov"><div class="sheet" role="dialog" aria-labelledby="ovT">
@@ -245,6 +334,7 @@ body.hasp .toast{bottom:calc(170px + env(safe-area-inset-bottom))}
   <button type="button" data-dev="iPhone 17">iPhone 17</button>
   <button type="button" data-dev="iPhone 15 Pro Max">iPhone 15 Pro Max</button>
   <form class="row" id="devForm"><input id="devIn" placeholder="Autre nom…" aria-label="Autre nom"><button type="submit">OK</button></form>
+  <button type="button" class="notif" id="notifBtn">Notifications : …</button>
   <button type="button" class="out" id="logout">Se déconnecter</button>
 </div></div>
 <div class="ov" id="ovF"><div class="sheet fsheet" role="dialog" aria-labelledby="ovFT">
@@ -272,6 +362,7 @@ body.hasp .toast{bottom:calc(170px + env(safe-area-inset-bottom))}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="config.js"></script>
+<script src="apps.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 {
@@ -337,13 +428,13 @@ function showUser(u){
  if(started&&(u&&u.id)===(user&&user.id))return;started=true;user=u;
  $('#login').hidden=!!user;$('#app').hidden=!user;
  if(chan){sb.removeChannel(chan);chan=null}
- if(user){if(!device)$('#ov').classList.add('on');paintDevice();load();
-  chan=sb.channel('files-live').on('postgres_changes',{event:'*',schema:'public',table:'files'},()=>load()).subscribe()}
- else{items=[];loaded=false}
+ if(user){if(!device)$('#ov').classList.add('on');paintDevice();load();loadTodos();paintNotif();
+  chan=sb.channel('dilo-live').on('postgres_changes',{event:'*',schema:'public',table:'files'},()=>load()).on('postgres_changes',{event:'*',schema:'public',table:'todos'},()=>loadTodos()).subscribe()}
+ else{items=[];loaded=false;todos=[];tdLoaded=false}
 }
 sb.auth.getSession().then(({data})=>showUser(data.session?data.session.user:null));
 sb.auth.onAuthStateChange((_e,s)=>showUser(s?s.user:null));
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&user)load()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&user){load();loadTodos()}});
 
 /* ---------- données ---------- */
 let loading=false,again=false;
@@ -359,7 +450,7 @@ async function load(){
 }
 
 /* ---------- appareil ---------- */
-function setDevice(n){n=n.trim();if(!n)return;device=n;LS.set('relais.device',n);$('#ov').classList.remove('on');paintDevice();render()}
+function setDevice(n){n=n.trim();if(!n)return;device=n;LS.set('relais.device',n);$('#ov').classList.remove('on');paintDevice();render();syncPushDevice()}
 function paintDevice(){$('#devName').textContent=device||'Choisir cet iPhone';$('#stA').textContent=device||'Cet iPhone';
  const others=[...new Set(items.map(i=>i.from_device).filter(f=>f&&f!==device))];$('#stB').textContent=others[0]||"L'autre iPhone"}
 $('#devBtn').addEventListener('click',()=>$('#ov').classList.add('on'));
@@ -556,6 +647,135 @@ cv.addEventListener('pointerup',()=>dragging=false);
 if('mediaSession' in navigator){const ms=navigator.mediaSession,H=(a,f)=>{try{ms.setActionHandler(a,f)}catch(e){}};
  H('play',()=>aud.play());H('pause',()=>aud.pause());H('nexttrack',next);H('previoustrack',prev);
  H('seekto',d=>{if(d.seekTime!=null)aud.currentTime=d.seekTime});}
+/* ---------- onglets ---------- */
+const APPS=(window.DILO_APPS||[]).filter(a=>a&&a.id&&a.name);
+const ICONS={
+ transferts:'<svg viewBox="0 0 24 24"><path d="M7 4v13M7 4 3.5 7.5M7 4l3.5 3.5M17 20V7M17 20l-3.5-3.5M17 20l3.5-3.5"/></svg>',
+ taches:'<svg viewBox="0 0 24 24"><path d="M4 6.5 6 8.5 9.5 5M4 12.5l2 2 3.5-3.5M4 18.5l2 2 3.5-3.5M13 7h7M13 13h7M13 19h7"/></svg>',
+ bus:'<svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="14" rx="3"/><path d="M4 11h16M7.5 20.5v-3M16.5 20.5v-3"/><circle cx="8" cy="14.3" r=".6"/><circle cx="16" cy="14.3" r=".6"/></svg>',
+ star:'<svg viewBox="0 0 24 24"><path d="M12 3.5 14.5 9l6 .6-4.5 4 1.3 5.9L12 16.4l-5.3 3.1L8 13.6 3.5 9.6l6-.6z"/></svg>',
+ app:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>'};
+const TABS=[{id:'transferts',name:'Transferts',icon:'transferts'},{id:'taches',name:'Tâches',icon:'taches'},...APPS.map(a=>({id:a.id,name:a.name,icon:a.icon||'app',app:a}))];
+$('#tabbar').style.setProperty('--n',TABS.length);
+$('#tabbar').innerHTML=TABS.map(t=>`<button type="button" data-tab="${esc(t.id)}">${ICONS[t.icon]||ICONS.app}<span>${esc(t.name)}</span><span class="dotn" id="dot-${esc(t.id)}"></span></button>`).join('');
+$('#appviews').innerHTML=APPS.map(a=>`<section class="view appview" id="v-${esc(a.id)}" hidden></section>`).join('');
+function appUrl(a){const u=LS.get('dilo.url.'+a.id,'')||a.url||'';return /^https:\/\//.test(u)?u:''}
+function mountApp(a){
+ const v=$('#v-'+a.id);if(v.dataset.ready)return;const u=appUrl(a);
+ if(!u){v.classList.remove('appview');v.innerHTML=`<div class="wrap appset"><h2>${esc(a.name)}</h2><p>Colle l'adresse de ton appli ${esc(a.name)} pour l'afficher ici.</p><form data-setapp="${esc(a.id)}"><input type="url" placeholder="https://…" aria-label="Adresse de l'appli" required><button type="submit">OK</button></form></div>`;return}
+ v.classList.add('appview');v.dataset.ready='1';
+ v.innerHTML=`<iframe src="${esc(u)}" title="${esc(a.name)}" allow="geolocation; clipboard-write; autoplay"></iframe>`;
+}
+$('#appviews').addEventListener('submit',e=>{const f=e.target.closest('[data-setapp]');if(!f)return;e.preventDefault();const u=f.querySelector('input').value.trim();
+ if(!/^https:\/\//.test(u)){toast("L'adresse doit commencer par https://",true);return}
+ LS.set('dilo.url.'+f.dataset.setapp,u);const a=APPS.find(x=>x.id===f.dataset.setapp);mountApp(a);showTab(a.id)});
+$('#appReload').addEventListener('click',()=>{const fr=$('#v-'+tab+' iframe');if(fr)fr.src=fr.src});
+let tab='transferts';
+function showTab(id,push){
+ if(!TABS.some(t=>t.id===id))id='transferts';tab=id;LS.set('dilo.tab',id);
+ for(const t of TABS){const v=$('#v-'+t.id);if(v)v.hidden=t.id!==id;$(`[data-tab="${t.id}"]`).setAttribute('aria-current',t.id===id?'page':'false')}
+ const t=TABS.find(x=>x.id===id);if(t.app)mountApp(t.app);
+ const u=t.app&&appUrl(t.app);$('#appActs').hidden=!u;$('#devBtn').hidden=!!u;if(u)$('#appOpen').href=u;
+ if(push!==false&&location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+ window.scrollTo(0,0);measure();
+}
+$('#tabbar').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)showTab(b.dataset.tab)});
+window.addEventListener('hashchange',()=>showTab(location.hash.slice(1),false));
+function measure(){const h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hh',h.getBoundingClientRect().height+'px')}
+new ResizeObserver(measure).observe(document.querySelector('header'));
+showTab(location.hash.slice(1)||LS.get('dilo.tab','transferts'),true);
+
+/* ---------- tâches ---------- */
+let todos=[],tdLoaded=false,tdWhen='none',tdLoading=false;
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ymd(new Date());
+const tomorrow=()=>{const d=new Date();d.setDate(d.getDate()+1);return ymd(d)};
+const dlabel=s=>{if(!s)return'';if(s===today())return"Aujourd'hui";if(s===tomorrow())return'Demain';const [y,m,d]=s.split('-').map(Number);const dt=new Date(y,m-1,d);return dt.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short',year:y===new Date().getFullYear()?undefined:'numeric'})};
+async function loadTodos(){
+ if(tdLoading)return;tdLoading=true;
+ const {data,error}=await sb.from('todos').select('*').order('created_at',{ascending:true});
+ tdLoading=false;
+ if(error){if(!tdLoaded)$('#tdList').innerHTML=`<p class="tdempty">${esc(/does not exist|schema cache/i.test(error.message)?'Il manque la table des tâches : lance maj-hub.sql dans Supabase.':errMsg(error))}</p>`;return}
+ todos=data;tdLoaded=true;renderTodos();
+}
+function setWhen(w,date){tdWhen=w;for(const b of $('#tdWhen').querySelectorAll('[data-w]'))b.setAttribute('aria-pressed',b.dataset.w===w);
+ $('#tdDateL').classList.toggle('on',w==='date');$('#tdDateL').firstChild.textContent=w==='date'&&date?dlabel(date):'Choisir une date'}
+$('#tdWhen').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b)setWhen(b.dataset.w)});
+$('#tdDate').addEventListener('change',e=>{if(e.target.value)setWhen('date',e.target.value);else setWhen('none')});
+$('#tdForm').addEventListener('submit',async e=>{e.preventDefault();const t=$('#tdIn').value.trim();if(!t||!user)return;
+ const due=tdWhen==='today'?today():tdWhen==='tomorrow'?tomorrow():tdWhen==='date'?($('#tdDate').value||null):null;
+ const id=crypto.randomUUID();const row={id,text:t,due,done:false,created_at:new Date().toISOString()};
+ todos.push(row);$('#tdIn').value='';renderTodos();
+ const {error}=await sb.from('todos').insert({id,text:t,due});
+ if(error){todos=todos.filter(x=>x.id!==id);renderTodos();toast(errMsg(error),true)}});
+function taskRow(t){
+ const late=!t.done&&t.due&&t.due<today();
+ return `<div class="task${t.done?' done':''}" data-t="${esc(t.id)}"><button type="button" class="chk" data-ta="toggle" aria-label="${t.done?'Marquer à faire':'Marquer comme fait'}"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <div class="ttxt"><span>${esc(t.text)}</span>${t.due?`<small class="${late?'late':''}">${late?'En retard · ':''}${esc(dlabel(t.due))}</small>`:''}</div>
+  <button type="button" class="tdel" data-ta="del" aria-label="Supprimer">×</button></div>`}
+function renderTodos(){
+ if(!tdLoaded)return;
+ const open=todos.filter(t=>!t.done),done=todos.filter(t=>t.done).sort((a,b)=>String(b.done_at).localeCompare(String(a.done_at)));
+ const T=today(),TM=tomorrow();
+ const by=(a,b)=>String(a.due).localeCompare(String(b.due));
+ const G=[['En retard','var(--red)',open.filter(t=>t.due&&t.due<T).sort(by)],["Aujourd'hui",'var(--pink)',open.filter(t=>t.due===T)],['Demain','var(--lilac)',open.filter(t=>t.due===TM)],['Plus tard','var(--ink)',open.filter(t=>t.due&&t.due>TM).sort(by)],['Sans date','var(--ink)',open.filter(t=>!t.due)]];
+ const urgent=G[0][2].length+G[1][2].length;
+ $('#dot-taches').textContent=urgent?String(urgent):'';
+ $('#tdStats').textContent=open.length?`${open.length} à faire${done.length?' · '+done.length+' faite'+(done.length>1?'s':''):''}`:done.length?'Tout est fait ✓':'';
+ let h=G.filter(g=>g[2].length).map(([n,c,l])=>`<div class="tgroup" style="--gc:${c}"><h3>${n} <small>${l.length}</small></h3>${l.map(taskRow).join('')}</div>`).join('');
+ if(!open.length)h=`<div class="tdempty"><b>${done.length?'Tout est fait 🎉':'Rien à faire pour l\'instant'}</b>Ajoute une tâche juste au-dessus.</div>`;
+ if(done.length)h+=`<details class="donebox"${LS.get('dilo.doneOpen',false)?' open':''}><summary>Terminées (${done.length}) <button type="button" data-ta="clear">Tout effacer</button></summary>${done.map(taskRow).join('')}</details>`;
+ $('#tdList').innerHTML=h;
+}
+$('#tdList').addEventListener('toggle',e=>{if(e.target.matches('.donebox'))LS.set('dilo.doneOpen',e.target.open)},true);
+let clearArm=0;
+$('#tdList').addEventListener('click',async e=>{
+ const b=e.target.closest('[data-ta]');if(!b)return;const a=b.dataset.ta;
+ if(a==='clear'){e.preventDefault();if(Date.now()-clearArm>3000){clearArm=Date.now();b.textContent='Confirmer ?';return}
+  const ids=todos.filter(t=>t.done).map(t=>t.id);todos=todos.filter(t=>!t.done);renderTodos();
+  const {error}=await sb.from('todos').delete().in('id',ids);if(error){toast(errMsg(error),true);loadTodos()}return}
+ const t=todos.find(x=>x.id===b.closest('.task').dataset.t);if(!t)return;
+ if(a==='toggle'){t.done=!t.done;t.done_at=t.done?new Date().toISOString():null;renderTodos();
+  const {error}=await sb.from('todos').update({done:t.done,done_at:t.done_at}).eq('id',t.id);if(error){toast(errMsg(error),true);loadTodos()}}
+ else if(a==='del'){todos=todos.filter(x=>x!==t);renderTodos();const {error}=await sb.from('todos').delete().eq('id',t.id);if(error){toast(errMsg(error),true);loadTodos()}}
+});
+setInterval(()=>{if(tdLoaded)renderTodos()},60000);
+
+/* ---------- notifications ---------- */
+const VAPID=C.vapidPublicKey||'';
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const pushOK='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+let swReg=null;
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>{swReg=r;paintNotif()}).catch(()=>{});
+const b64u=s=>{const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))};
+async function currentSub(){try{const r=swReg||await navigator.serviceWorker.getRegistration();return r?await r.pushManager.getSubscription():null}catch(e){return null}}
+async function paintNotif(){
+ const btn=$('#notifBtn'),card=$('#notifCard');
+ if(!VAPID||!pushOK){btn.textContent=!VAPID?'Notifications : pas encore configurées':'Notifications : '+(standalone?'non prises en charge ici':"ouvre dilo depuis l'icône");btn.disabled=true;card.hidden=true;return}
+ const on=Notification.permission==='granted'&&!!(await currentSub());
+ btn.disabled=false;btn.textContent=on?'Notifications : activées ✓ (toucher pour tester)':Notification.permission==='denied'?'Notifications : refusées (Réglages → Notifications → dilo)':'Activer les notifications';
+ card.hidden=on||Notification.permission==='denied'||LS.get('dilo.notifLater',0)>Date.now()||!user;
+}
+async function enablePush(){
+ if(!pushOK||!VAPID){toast("Ouvre dilo depuis l'icône de l'écran d'accueil (iOS 16.4 ou plus).",true);return}
+ const perm=await Notification.requestPermission();
+ if(perm!=='granted'){toast('Notifications refusées. Tu peux les autoriser dans Réglages → Notifications → dilo.',true);paintNotif();return}
+ try{
+  const reg=swReg||await navigator.serviceWorker.ready;
+  let sub=await reg.pushManager.getSubscription();
+  if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID)});
+  const j=sub.toJSON();
+  const {error}=await sb.from('push_subs').upsert({endpoint:j.endpoint,sub:j,device},{onConflict:'endpoint'});
+  if(error)throw error;
+  toast('Notifications activées ✓');
+ }catch(e){toast(/does not exist|schema cache/i.test(e.message||'')?'Il manque la table push_subs : lance maj-hub.sql dans Supabase.':errMsg(e),true)}
+ paintNotif();
+}
+async function syncPushDevice(){const s=await currentSub();if(s&&user)await sb.from('push_subs').update({device}).eq('endpoint',s.endpoint)}
+async function testPush(){const r=swReg||await navigator.serviceWorker.getRegistration();if(r)r.showNotification('dilo',{body:"Les notifications marchent : tu seras prévenu quand l'autre iPhone envoie quelque chose.",icon:'icon-192.png'})}
+$('#notifBtn').addEventListener('click',async()=>{const on=Notification.permission==='granted'&&!!(await currentSub());on?testPush():enablePush()});
+$('#notifOn').addEventListener('click',enablePush);
+$('#notifX').addEventListener('click',()=>{LS.set('dilo.notifLater',Date.now()+7*864e5);$('#notifCard').hidden=true});
 }
 </script>
 </body>
