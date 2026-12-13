@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>dilo</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="dilo">
+<meta name="theme-color" content="#14031a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14031a;--ink:#fbf4fa;--mut:#b49bb8;--rule:#36123e;--card:#220829;--red:#fd3b3f;--pink:#fc1759;--wine:#970734;--plum:#28012c;--violet:#7b2fd6;--lilac:#b58cff;--grad:linear-gradient(135deg,#fd3b3f 0%,#970734 32%,#28012c 62%,#5d16a5 100%);--blue:var(--pink);--amb:var(--pink);--grn:var(--lilac)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,-apple-system,sans-serif;overflow-x:clip;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+h1,h2,h3{font-weight:900;line-height:1.05;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 18px;font-weight:600;background:var(--card)}
+button:disabled{opacity:.6}
+button:focus-visible,input:focus-visible,textarea:focus-visible,label:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* en-tête */
+header{background:var(--grad);color:#fff;padding-top:env(safe-area-inset-top)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
+header h1{font-size:36px;letter-spacing:-.03em}
+.dot{color:var(--pink)}
+header .dot{color:#fff}
+.chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:15px}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 2px #fff}
+
+/* connexion */
+.login{min-height:100svh;display:grid;place-items:center;background:var(--grad);color:#fff;padding:24px 16px calc(24px + env(safe-area-inset-bottom))}
+.login form{width:100%;max-width:400px;display:grid;gap:12px}
+.login h1{font-size:72px;letter-spacing:-.04em}
+.login .dot{color:var(--pink)}
+.login p{margin:0 0 8px;opacity:.9}
+.login input{min-height:52px;border-radius:16px;border:0;padding:0 16px;font-size:17px;background:#fff;color:#111}
+.login button{min-height:52px;font-size:17px;background:var(--pink);color:#fff;font-weight:800}
+.login .ghost{background:rgba(255,255,255,.18)}
+.login .msg{min-height:1.5em;font-weight:600}
+
+/* envoi */
+.hero{padding:14px 0 22px}
+.lineSvg{display:block;width:100%;height:auto}
+.lineSvg .run{stroke-dasharray:22 26;opacity:0}
+.lineSvg.go .run{opacity:1;animation:run .7s linear infinite}
+@keyframes run{to{stroke-dashoffset:-48}}
+.stations{display:flex;justify-content:space-between;gap:12px;margin-top:-4px}
+.stations div{font-size:14px;color:var(--mut);max-width:45%}
+.stations b{display:block;color:var(--ink);font-size:17px}
+.stations div:last-child{text-align:right}
+.send{display:grid;gap:12px;margin-top:20px}
+.pick{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;min-height:116px;border-radius:22px;background:var(--grad);color:#fff;font-size:22px;font-weight:900;box-shadow:0 12px 40px -12px rgba(252,23,89,.55);cursor:pointer;text-align:center;padding:16px;transition:transform .15s}
+.pick:active{transform:scale(.98)}
+.pick small{display:block;font-size:14px;font-weight:600;opacity:.85}
+.pick input{position:absolute;width:1px;height:1px;opacity:0}
+.plus{flex:none;width:52px;height:52px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-size:34px;line-height:1}
+.note{display:flex;gap:8px;align-items:flex-end}
+.note textarea{flex:1;min-height:48px;max-height:160px;resize:vertical;font-size:16px;border:2px solid var(--rule);border-radius:16px;padding:11px 14px;background:var(--bg)}
+.note button{background:var(--pink);color:#fff;font-weight:800}
+.queue{display:grid;gap:6px}
+.q{display:grid;gap:6px;font-size:14px;padding:10px 14px;border-radius:12px;background:var(--card)}
+.q .l{display:flex;justify-content:space-between;gap:10px}
+.q .l span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.q .p{height:4px;border-radius:2px;background:var(--rule);overflow:hidden}
+.q .p i{display:block;height:100%;width:30%;background:linear-gradient(90deg,#fd3b3f,#fc1759,#7b2fd6);animation:slide 1s ease-in-out infinite alternate}
+@keyframes slide{from{margin-left:0}to{margin-left:70%}}
+.q.err{background:color-mix(in srgb,var(--red) 14%,var(--bg))}
+.q.ok .l span:last-child{color:var(--lilac);font-weight:600}
+.q.ok .p,.q.err .p{display:none}
+
+/* historique */
+.hist{border-top:6px solid var(--pink);padding:22px 0 calc(60px + env(safe-area-inset-bottom))}
+.hist .top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hist h2{font-size:32px}
+.stats{color:var(--mut);font-size:15px}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:none;min-height:40px;font-size:15px}
+.filters button[aria-pressed=true]{background:var(--pink);color:#fff}
+.search{width:100%;font-size:16px;border:2px solid var(--rule);border-radius:14px;padding:10px 14px;background:var(--bg);margin-top:6px}
+.newbar{display:none;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:10px 10px 10px 16px;border-radius:14px;background:var(--grad);color:#fff;font-weight:700}
+.newbar.on{display:flex}
+.newbar button{white-space:nowrap;flex:none;background:#fff;color:var(--plum);min-height:38px}
+.day{font-size:14px;font-weight:800;margin:26px 0 8px;display:flex;align-items:center;gap:10px}
+.day::after{content:"";flex:1;height:3px;background:var(--rule)}
+.item{display:grid;grid-template-columns:8px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.bar{border-radius:4px;background:var(--k)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.name{font-weight:700;font-size:17px;overflow-wrap:anywhere;flex:1 1 100%}
+.sub{color:var(--mut);font-size:14px}
+.tag{font-size:13px;font-weight:800;color:var(--k)}
+.badge{font-size:12px;font-weight:800;background:var(--pink);color:#fff;border-radius:6px;padding:1px 7px}
+.media{margin-top:10px}
+.media img,.media video{display:block;max-width:100%;max-height:340px;border-radius:14px;background:var(--card)}
+.media audio{width:100%}
+.text{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border-radius:14px;padding:12px 14px;margin-top:8px;-webkit-user-select:text;user-select:text}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.acts button{min-height:40px;font-size:15px}
+.acts .main{background:var(--blue);color:#fff}
+.acts .del{background:none;color:var(--mut)}
+.acts .sure{background:var(--red);color:#fff}
+.empty{padding:40px 0;color:var(--mut);text-align:center}
+
+/* feuille + toast */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.ov.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:24px 18px calc(24px + env(safe-area-inset-bottom));display:grid;gap:10px}
+.sheet h3{font-size:26px}
+.sheet p{margin:0 0 6px;color:var(--mut)}
+.sheet button{width:100%;text-align:left;font-size:17px;min-height:52px;border-radius:16px}
+.sheet .row{display:flex;gap:8px}
+.sheet input{flex:1;font-size:16px;border:2px solid var(--rule);border-radius:16px;padding:0 14px;background:var(--bg)}
+.sheet .row button{width:auto;background:var(--pink);color:#fff}
+.sheet .out{background:none;color:var(--red);text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:min(92vw,480px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:16px;font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:10}
+.toast.on{opacity:1}
+.toast.bad{background:var(--red);color:#fff}
+.toast{box-shadow:0 10px 30px rgba(0,0,0,.4)}
+</style>
+</head>
+<body>
+
+<!-- Connexion -->
+<section class="login" id="login" hidden>
+  <form id="loginForm">
+    <h1>dilo<span class="dot">.</span></h1>
+    <p>Connecte-toi avec le même compte sur tes deux iPhone.</p>
+    <input id="email" type="email" autocomplete="username" placeholder="E-mail" required>
+    <input id="pass" type="password" autocomplete="current-password" placeholder="Mot de passe (6 caractères min.)" minlength="6" required>
+    <button type="submit">Se connecter</button>
+    <button type="button" class="ghost" id="signup">Créer mon compte (la 1ʳᵉ fois)</button>
+    <div class="msg" id="loginMsg" role="status"></div>
+  </form>
+</section>
+
+<!-- Appli -->
+<div id="app" hidden>
+<header><div class="wrap">
+  <h1>dilo<span class="dot">.</span></h1>
+  <button class="chip" id="devBtn" type="button"><i></i><span id="devName">Choisir cet iPhone</span></button>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <svg class="lineSvg" id="lineSvg" viewBox="0 0 600 110" aria-hidden="true">
+    <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#fd3b3f"/><stop offset=".5" stop-color="#fc1759"/><stop offset="1" stop-color="#7b2fd6"/></linearGradient></defs>
+    <path d="M30 80 H190 L240 30 H360 L410 80 H570" fill="none" stroke="url(#g)" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/>
+    <path class="run" d="M30 80 H190 L240 30 H360 L410 80 H570" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="30" cy="80" r="17" fill="var(--bg)" stroke="#fd3b3f" stroke-width="7"/>
+    <circle cx="570" cy="80" r="17" fill="var(--bg)" stroke="#7b2fd6" stroke-width="7"/>
+  </svg>
+  <div class="stations">
+    <div><b id="stA">Cet iPhone</b><span id="cntA">—</span></div>
+    <div><b id="stB">L'autre iPhone</b><span id="cntB">—</span></div>
+  </div>
+  <div class="send">
+    <label class="pick">
+      <span class="plus">+</span>
+      <span>Envoyer des fichiers<small>Tous formats · jusqu'à 50 Mo par fichier</small></span>
+      <input type="file" id="fileIn" multiple>
+    </label>
+    <form class="note" id="noteForm">
+      <textarea id="noteIn" rows="1" placeholder="Ou envoie un texte, un lien…" aria-label="Texte à envoyer"></textarea>
+      <button type="submit">Envoyer</button>
+    </form>
+    <div class="queue" id="queue"></div>
+  </div>
+</div></section>
+
+<section class="hist"><div class="wrap">
+  <div class="top"><h2>Historique</h2><span class="stats" id="stats"></span></div>
+  <div class="filters" id="filters"></div>
+  <input class="search" id="search" type="search" placeholder="Rechercher…" aria-label="Rechercher">
+  <div class="newbar" id="newbar"><span id="newTxt"></span><button type="button" id="seenAll">Vu ✓</button></div>
+  <div id="list"><p class="empty">Chargement…</p></div>
+</div></section>
+</div>
+
+<div class="ov" id="ov"><div class="sheet" role="dialog" aria-labelledby="ovT">
+  <h3 id="ovT">C'est quel iPhone ?</h3>
+  <p>Pour savoir d'où vient chaque fichier. Une fois par appareil.</p>
+  <button type="button" data-dev="iPhone 17">iPhone 17</button>
+  <button type="button" data-dev="iPhone 15 Pro Max">iPhone 15 Pro Max</button>
+  <form class="row" id="devForm"><input id="devIn" placeholder="Autre nom…" aria-label="Autre nom"><button type="submit">OK</button></form>
+  <button type="button" class="out" id="logout">Se déconnecter</button>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const BUCKET='relais',MAX=50*1024*1024;
+const KIND={image:['Photo','#b58cff'],video:['Vidéo','#fd3b3f'],audio:['Son','#fc1759'],pdf:['PDF','#ff8a5c'],doc:['Doc','#ff8a5c'],archive:['Archive','#fbf4fa'],other:['Fichier','var(--mut)'],note:['Texte','var(--mut)']};
+const FILTERS=[['all','Tout'],['image','Photos'],['video','Vidéos'],['audio','Sons'],['docs','Docs & PDF'],['note','Textes'],['misc','Autres']];
+let toastT;function toast(m,bad){const t=$('#toast');t.textContent=m;t.className='toast on'+(bad?' bad':'');clearTimeout(toastT);toastT=setTimeout(()=>t.className='toast',bad?5000:2600)}
+
+const C=window.RELAIS_CONFIG||{};
+if(!window.supabase||!C.url||C.url.includes('COLLE_ICI')){
+  $('#login').hidden=false;$('#loginMsg').textContent='Configuration manquante : remplis config.js (voir le guide).';
+  throw new Error('config');
+}
+const sb=supabase.createClient(C.url,C.anonKey,{auth:{persistSession:true,autoRefreshToken:true}});
+
+let user=null,items=[],urls={},blobs={},filter='all',q='',confirmId=null,loaded=false,chan=null;
+let device=LS.get('relais.device','');
+let seen=new Set(LS.get('relais.seen',[]));
+const saveSeen=()=>LS.set('relais.seen',[...seen].slice(-3000));
+const ext=n=>{const p=String(n).split('.');return p.length>1?p.pop().toLowerCase():''};
+const size=b=>b<1024?b+' o':b<1048576?Math.round(b/1024)+' Ko':(b/1048576).toFixed(1).replace('.',',')+' Mo';
+const hm=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+function dayLabel(t){const d=new Date(t),n=new Date();const k=x=>x.getFullYear()+'-'+x.getMonth()+'-'+x.getDate();if(k(d)===k(n))return"Aujourd'hui";const y=new Date(n);y.setDate(n.getDate()-1);if(k(d)===k(y))return'Hier';return d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:d.getFullYear()===n.getFullYear()?undefined:'numeric'})}
+function kindOf(name,mime){const e=ext(name);mime=mime||'';
+ if(mime.startsWith('image/')||['heic','heif','png','jpg','jpeg','gif','webp','tif','tiff'].includes(e))return'image';
+ if(mime.startsWith('video/')||['mov','mp4','webm','m4v'].includes(e))return'video';
+ if(mime.startsWith('audio/')||['mp3','wav','m4a','aac','aif','aiff','flac','ogg'].includes(e))return'audio';
+ if(e==='pdf'||mime==='application/pdf')return'pdf';
+ if(['zip','rar','7z'].includes(e))return'archive';
+ if(['doc','docx','xls','xlsx','ppt','pptx','txt','md','csv','json','pages','numbers','key','rtf'].includes(e))return'doc';
+ return'other'}
+const safeName=n=>String(n).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w.\-]+/g,'_').slice(-120)||'fichier';
+const errMsg=e=>{const m=(e&&(e.message||e.error_description))||'';
+ if(/Invalid login/i.test(m))return'E-mail ou mot de passe incorrect.';
+ if(/not confirmed/i.test(m))return"Confirme d'abord ton e-mail (lien reçu par mail).";
+ if(/already registered/i.test(m))return'Ce compte existe déjà : connecte-toi.';
+ if(/maximum allowed size|too large|413/i.test(m))return'Fichier trop lourd (50 Mo max).';
+ if(/Signups not allowed/i.test(m))return'Les inscriptions sont fermées.';
+ if(/Failed to fetch|NetworkError/i.test(m))return'Pas de connexion internet.';
+ return m||'Erreur inattendue.'};
+
+/* ---------- connexion ---------- */
+$('#loginForm').addEventListener('submit',async e=>{e.preventDefault();const msg=$('#loginMsg');msg.textContent='Connexion…';
+ const {error}=await sb.auth.signInWithPassword({email:$('#email').value.trim(),password:$('#pass').value});
+ msg.textContent=error?errMsg(error):''});
+$('#signup').addEventListener('click',async()=>{const msg=$('#loginMsg');const email=$('#email').value.trim(),password=$('#pass').value;
+ if(!email||password.length<6){msg.textContent='Remplis e-mail et mot de passe (6 caractères min.).';return}
+ msg.textContent='Création…';const {data,error}=await sb.auth.signUp({email,password});
+ if(error){msg.textContent=errMsg(error);return}
+ msg.textContent=data.session?'':'Compte créé ! Clique sur le lien reçu par mail, puis reviens te connecter ici.'});
+$('#logout').addEventListener('click',async()=>{$('#ov').classList.remove('on');await sb.auth.signOut()});
+
+function showUser(u){
+ if((u&&u.id)===(user&&user.id))return;user=u;
+ $('#login').hidden=!!user;$('#app').hidden=!user;
+ if(chan){sb.removeChannel(chan);chan=null}
+ if(user){if(!device)$('#ov').classList.add('on');paintDevice();load();
+  chan=sb.channel('files-live').on('postgres_changes',{event:'*',schema:'public',table:'files'},()=>load()).subscribe()}
+ else{items=[];loaded=false}
+}
+sb.auth.getSession().then(({data})=>showUser(data.session?data.session.user:null));
+sb.auth.onAuthStateChange((_e,s)=>showUser(s?s.user:null));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&user)load()});
+
+/* ---------- données ---------- */
+let loading=false,again=false;
+async function load(){
+ if(loading){again=true;return}loading=true;
+ const {data,error}=await sb.from('files').select('*').order('created_at',{ascending:false});
+ if(error){toast(errMsg(error),true)}else{
+  items=data;loaded=true;
+  const need=items.filter(i=>i.path&&!urls[i.path]).map(i=>i.path);
+  if(need.length){const r=await sb.storage.from(BUCKET).createSignedUrls(need,60*60*6);(r.data||[]).forEach(x=>{if(x.signedUrl)urls[x.path]=x.signedUrl})}
+  render()}
+ loading=false;if(again){again=false;load()}
+}
+
+/* ---------- appareil ---------- */
+function setDevice(n){n=n.trim();if(!n)return;device=n;LS.set('relais.device',n);$('#ov').classList.remove('on');paintDevice();render()}
+function paintDevice(){$('#devName').textContent=device||'Choisir cet iPhone';$('#stA').textContent=device||'Cet iPhone';
+ const others=[...new Set(items.map(i=>i.from_device).filter(f=>f&&f!==device))];$('#stB').textContent=others[0]||"L'autre iPhone"}
+$('#devBtn').addEventListener('click',()=>$('#ov').classList.add('on'));
+$('#ov').addEventListener('click',e=>{const b=e.target.closest('[data-dev]');if(b)setDevice(b.dataset.dev);else if(e.target.id==='ov'&&device)$('#ov').classList.remove('on')});
+$('#devForm').addEventListener('submit',e=>{e.preventDefault();setDevice($('#devIn').value)});
+
+/* ---------- envoi ---------- */
+let busy=0;function moving(on){busy+=on?1:-1;$('#lineSvg').classList.toggle('go',busy>0)}
+function qRow(name){const d=document.createElement('div');d.className='q';d.innerHTML='<div class="l"><span></span><span>Envoi…</span></div><div class="p"><i></i></div>';
+ d.querySelector('.l span').textContent=name;$('#queue').prepend(d);
+ return{done(ok,m){d.classList.add(ok?'ok':'err');d.querySelector('.l span:last-child').textContent=m;if(ok)setTimeout(()=>d.remove(),2500)}}}
+async function sendFile(f){
+ const row=qRow(f.name);
+ if(!f.size){row.done(false,'Fichier vide');return}
+ if(f.size>MAX){row.done(false,'Trop lourd (50 Mo max)');return}
+ moving(true);
+ try{
+  const id=crypto.randomUUID();const path=`${user.id}/${id}/${safeName(f.name)}`;
+  const up=await sb.storage.from(BUCKET).upload(path,f,{contentType:f.type||'application/octet-stream',upsert:false});
+  if(up.error)throw up.error;
+  const ins=await sb.from('files').insert({id,name:f.name,size:f.size,mime:f.type||'',kind:kindOf(f.name,f.type),path,from_device:device});
+  if(ins.error){await sb.storage.from(BUCKET).remove([path]);throw ins.error}
+  seen.add(id);saveSeen();row.done(true,'Envoyé ✓');
+ }catch(e){row.done(false,errMsg(e))}
+ moving(false);
+}
+function ready(){if(!user)return false;if(!device){$('#ov').classList.add('on');return false}return true}
+$('#fileIn').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length||!ready())return;for(const f of fs)await sendFile(f);load()});
+$('#noteForm').addEventListener('submit',async e=>{e.preventDefault();const t=$('#noteIn').value.trim();if(!t||!ready())return;moving(true);
+ const id=crypto.randomUUID();const {error}=await sb.from('files').insert({id,name:t.slice(0,60),text:t,size:t.length,kind:'note',from_device:device});
+ moving(false);if(error){toast(errMsg(error),true);return}seen.add(id);saveSeen();$('#noteIn').value='';toast('Texte envoyé ✓');load()});
+
+/* ---------- récupération ---------- */
+async function fetchBlob(it){if(blobs[it.id])return blobs[it.id];const r=await sb.storage.from(BUCKET).download(it.path);if(r.error)throw r.error;
+ return blobs[it.id]=new File([r.data],it.name,{type:it.mime||r.data.type||'application/octet-stream'})}
+async function save(it,btn){
+ const ready=!!blobs[it.id];
+ try{
+  if(!ready){btn.disabled=true;btn.textContent='Préparation…';await fetchBlob(it);btn.disabled=false}
+  const file=blobs[it.id];
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+   try{await navigator.share({files:[file]});markSeen(it.id);btn.textContent='Enregistrer'}
+   catch(err){if(err.name==='NotAllowedError'){btn.textContent='Toucher pour enregistrer';btn.classList.add('main')}else if(err.name!=='AbortError')toast(errMsg(err),true);else btn.textContent='Enregistrer'}
+  }else{
+   const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=it.name;document.body.append(a);a.click();a.remove();markSeen(it.id);btn.textContent='Enregistrer'}
+ }catch(e){btn.disabled=false;btn.textContent='Enregistrer';toast(errMsg(e),true)}
+}
+async function del(it){
+ if(it.path){const r=await sb.storage.from(BUCKET).remove([it.path]);if(r.error){toast(errMsg(r.error),true);return}}
+ const {error}=await sb.from('files').delete().eq('id',it.id);if(error){toast(errMsg(error),true);return}
+ toast('Supprimé');load()}
+function markSeen(id){if(!seen.has(id)){seen.add(id);saveSeen();render()}}
+
+/* ---------- affichage ---------- */
+$('#filters').innerHTML=FILTERS.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===filter}">${l}</button>`).join('');
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filter=b.dataset.f;for(const x of $('#filters').children)x.setAttribute('aria-pressed',x.dataset.f===filter);render()});
+$('#search').addEventListener('input',e=>{q=e.target.value.toLowerCase();render()});
+$('#seenAll').addEventListener('click',()=>{items.forEach(i=>seen.add(i.id));saveSeen();render()});
+const match=i=>filter==='all'||(filter==='docs'?['pdf','doc'].includes(i.kind):filter==='misc'?['archive','other'].includes(i.kind):i.kind===filter);
+function row(it){
+ const [lab,col]=KIND[it.kind]||KIND.other;const isNew=it.from_device!==device&&!seen.has(it.id);
+ const u=it.path&&urls[it.path];const src=u&&/^https:\/\//.test(u)?esc(u):'';
+ const prev=['jpg','jpeg','png','gif','webp','heic','heif'].includes(ext(it.name));
+ let media='',acts='';
+ if(it.kind==='note'){media=`<div class="text">${esc(it.text)}</div>`;acts=`<button type="button" class="main" data-a="copy">Copier</button>`}
+ else{
+  if(src&&it.kind==='image'&&prev)media=`<div class="media"><img loading="lazy" src="${src}" alt="${esc(it.name)}"></div>`;
+  else if(src&&it.kind==='video')media=`<div class="media"><video src="${src}#t=0.1" preload="metadata" controls playsinline></video></div>`;
+  else if(src&&it.kind==='audio')media=`<div class="media"><audio src="${src}" preload="none" controls></audio></div>`;
+  acts=`<button type="button" class="main" data-a="save">Enregistrer</button>`;
+ }
+ acts+=confirmId===it.id?`<button type="button" class="sure" data-a="sure">Supprimer pour de bon</button><button type="button" data-a="cancel">Annuler</button>`:`<button type="button" class="del" data-a="del">Supprimer</button>`;
+ return `<article class="item" data-id="${esc(it.id)}" style="--k:${col}"><div class="bar"></div><div>
+  <div class="meta"><span class="name">${esc(it.kind==='note'?'Texte':it.name)}</span><span class="tag">${lab}</span>${isNew?'<span class="badge">Nouveau</span>':''}
+  <span class="sub">${it.kind==='note'?'':size(it.size||0)+' · '}${it.from_device===device?"envoyé d'ici":'depuis '+esc(it.from_device||'?')} · ${hm(it.created_at)}</span></div>
+  ${media}<div class="acts">${acts}</div></div></article>`}
+function render(){
+ if(!loaded)return;
+ const list=items.filter(i=>match(i)&&(!q||String(i.name).toLowerCase().includes(q)||String(i.text||'').toLowerCase().includes(q)));
+ const mine=items.filter(i=>i.from_device===device).length,other=items.length-mine;
+ $('#cntA').textContent=mine+' envoi'+(mine>1?'s':'');$('#cntB').textContent=other+' envoi'+(other>1?'s':'');
+ const vol=items.reduce((s,i)=>s+(i.kind==='note'?0:+i.size||0),0);
+ $('#stats').textContent=items.length+' élément'+(items.length>1?'s':'')+' · '+size(vol)+' / 1 Go';
+ const nw=items.filter(i=>i.from_device!==device&&!seen.has(i.id)).length;
+ $('#newbar').classList.toggle('on',nw>0);$('#newTxt').textContent=nw+(nw>1?' nouveaux éléments reçus':' nouvel élément reçu');
+ paintDevice();
+ if(!list.length){$('#list').innerHTML=`<p class="empty">${items.length?'Rien ne correspond.':"Aucun envoi pour l'instant. Envoie ton premier fichier là-haut."}</p>`;return}
+ let html='',last='';for(const it of list){const d=dayLabel(it.created_at);if(d!==last){html+=`<h3 class="day">${esc(d)}</h3>`;last=d}html+=row(it)}
+ $('#list').innerHTML=html;
+}
+$('#list').addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;const it=items.find(i=>i.id===b.closest('.item').dataset.id);if(!it)return;const a=b.dataset.a;
+ if(a==='save')save(it,b);
+ else if(a==='copy')navigator.clipboard.writeText(it.text||'').then(()=>{toast('Copié ✓');markSeen(it.id)},()=>toast('Copie refusée : sélectionne le texte à la main.',true));
+ else if(a==='del'){confirmId=it.id;render()}else if(a==='cancel'){confirmId=null;render()}
+ else if(a==='sure'){confirmId=null;del(it)}
+});
+}
+</script>
+</body>
+</html>
