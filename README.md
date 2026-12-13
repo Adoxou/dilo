@@ -1,5 +1,7 @@
 # dilo
 
+Appli perso pour envoyer des fichiers entre mes deux iPhone, avec historique.
+Hébergée gratuitement sur GitHub Pages, fichiers stockés sur Supabase (offre gratuite).
 
 ## Aperçu
 
@@ -10,9 +12,6 @@
 | ![Choix de l'iPhone](screens/dilo-05.png) | |
 
 Les captures brutes au format iPhone sont dans le dossier [`screens/`](screens/).
-
-Appli perso pour envoyer des fichiers entre mes deux iPhone, avec historique.
-Hébergée gratuitement sur GitHub Pages, fichiers stockés sur Supabase (offre gratuite).
 
 ## Installation (≈ 15 min, une seule fois)
 
