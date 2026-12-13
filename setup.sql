@@ -1,4 +1,4 @@
--- Relais : à coller dans Supabase → SQL Editor → New query → Run (une seule fois)
+-- dilo : à coller dans Supabase → SQL Editor → New query → Run (une seule fois)
 
 -- 1. La table de l'historique
 create table if not exists public.files (
@@ -11,9 +11,12 @@ create table if not exists public.files (
   path text,
   text text,
   from_device text,
+  folder text,
   created_at timestamptz not null default now()
 );
 alter table public.files enable row level security;
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.files to authenticated;
 create policy "relais: mes lignes" on public.files
   for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
 

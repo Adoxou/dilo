@@ -111,6 +111,46 @@ header .dot{color:#fff}
 .acts .sure{background:var(--red);color:#fff}
 .empty{padding:40px 0;color:var(--mut);text-align:center}
 
+/* dossiers */
+.folders{display:flex;gap:8px;overflow-x:auto;padding:16px 0 2px;scrollbar-width:none}
+.folders::-webkit-scrollbar{display:none}
+.folders button{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;border-radius:14px;padding:0 14px;font-size:15px;background:var(--card);border:2px solid transparent}
+.folders button i{width:10px;height:10px;border-radius:3px;background:var(--f,var(--mut))}
+.folders button small{color:var(--mut);font-weight:600}
+.folders button[aria-pressed=true]{border-color:var(--f,var(--pink));background:color-mix(in srgb,var(--f,var(--pink)) 18%,var(--card))}
+.folders .new{color:var(--mut);border:2px dashed var(--rule);background:none}
+.fchip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--f);background:color-mix(in srgb,var(--f) 16%,transparent);border-radius:6px;padding:1px 8px}
+.fchip::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--f)}
+.fsheet .list{display:grid;gap:8px;max-height:46vh;overflow:auto}
+.fsheet .list button{display:flex;align-items:center;gap:12px}
+.fsheet .list button i{width:14px;height:14px;border-radius:4px;background:var(--f)}
+.fsheet .list button[aria-current=true]{outline:2px solid var(--f)}
+
+/* lecteur */
+.listen{margin-top:10px;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px 0 14px;background:color-mix(in srgb,var(--pink) 16%,var(--card));color:var(--ink);font-weight:700}
+.listen svg{width:22px;height:22px;fill:var(--pink)}
+.item.playing .listen{background:var(--pink);color:#fff}
+.eq{display:inline-flex;align-items:flex-end;gap:3px;height:18px;width:22px;justify-content:center}
+.eq i{width:4px;background:#fff;border-radius:2px;height:40%;animation:eq .9s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}
+.eq.paused i{animation-play-state:paused}
+@keyframes eq{0%,100%{height:25%}50%{height:100%}}
+.player{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:8;max-width:840px;margin:0 auto;border-radius:24px;padding:12px 14px 12px;background:rgba(34,8,41,.94);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--rule);box-shadow:0 20px 50px -10px rgba(0,0,0,.7),0 0 0 1px rgba(252,23,89,.08)}
+.player canvas{display:block;width:100%;height:46px;cursor:pointer;touch-action:none}
+.ptime{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums;margin:2px 2px 6px}
+.prow{display:flex;align-items:center;gap:12px}
+.pinfo{flex:1;display:grid}
+.pinfo b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}
+.pinfo span{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbtn{display:flex;align-items:center;gap:4px}
+.pbtn button{width:44px;height:44px;padding:0;display:grid;place-items:center;background:none}
+.pbtn button svg{width:24px;height:24px;fill:var(--ink)}
+.pbtn #pPlay{width:54px;height:54px;background:var(--pink)}
+.pbtn #pPlay svg{fill:#fff;width:26px;height:26px}
+.pbtn #pClose svg{width:18px;height:18px;fill:var(--mut)}
+body.hasp .hist{padding-bottom:calc(190px + env(safe-area-inset-bottom))}
+body.hasp .toast{bottom:calc(170px + env(safe-area-inset-bottom))}
+
 /* feuille + toast */
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:9}
 .ov.on{display:flex}
@@ -178,7 +218,7 @@ header .dot{color:#fff}
   <div class="send">
     <label class="pick">
       <span class="plus">+</span>
-      <span>Envoyer des fichiers<small>Tous formats · jusqu'à 50 Mo par fichier</small></span>
+      <span>Envoyer des fichiers<small id="pickHint">Tous formats · jusqu'à 50 Mo par fichier</small></span>
       <input type="file" id="fileIn" multiple>
     </label>
     <form class="note" id="noteForm">
@@ -191,6 +231,7 @@ header .dot{color:#fff}
 
 <section class="hist"><div class="wrap">
   <div class="top"><h2>Historique</h2><span class="stats" id="stats"></span></div>
+  <div class="folders" id="folders" aria-label="Dossiers"></div>
   <div class="filters" id="filters"></div>
   <input class="search" id="search" type="search" placeholder="Rechercher…" aria-label="Rechercher">
   <div class="newbar" id="newbar"><span id="newTxt"></span><button type="button" id="seenAll">Vu ✓</button></div>
@@ -206,6 +247,28 @@ header .dot{color:#fff}
   <form class="row" id="devForm"><input id="devIn" placeholder="Autre nom…" aria-label="Autre nom"><button type="submit">OK</button></form>
   <button type="button" class="out" id="logout">Se déconnecter</button>
 </div></div>
+<div class="ov" id="ovF"><div class="sheet fsheet" role="dialog" aria-labelledby="ovFT">
+  <h3 id="ovFT">Ranger dans…</h3>
+  <p id="ovFP"></p>
+  <div class="list" id="fList"></div>
+  <form class="row" id="fForm"><input id="fIn" maxlength="30" placeholder="Nouveau dossier (ex : Beats)" aria-label="Nouveau dossier"><button type="submit">Créer</button></form>
+  <button type="button" class="out" id="fNone">Retirer du dossier</button>
+</div></div>
+
+<div class="player" id="player" hidden>
+  <canvas id="wave" aria-label="Position de lecture"></canvas>
+  <div class="ptime"><span id="pCur">0:00</span><span id="pDur">0:00</span></div>
+  <div class="prow">
+    <div class="pinfo"><b id="pTitle"></b><span id="pSub"></span></div>
+    <div class="pbtn">
+      <button type="button" id="pPrev" aria-label="Précédent"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button type="button" id="pPlay" aria-label="Lecture"></button>
+      <button type="button" id="pNext" aria-label="Suivant"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+      <button type="button" id="pClose" aria-label="Fermer le lecteur"><svg viewBox="0 0 24 24"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4z"/></svg></button>
+    </div>
+  </div>
+</div>
+<audio id="aud" preload="auto" playsinline></audio>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="config.js"></script>
@@ -228,6 +291,11 @@ if(!window.supabase||!C.url||C.url.includes('COLLE_ICI')){
 const sb=supabase.createClient(C.url,C.anonKey,{auth:{persistSession:true,autoRefreshToken:true}});
 
 let user=null,items=[],urls={},blobs={},filter='all',q='',confirmId=null,loaded=false,chan=null;
+let folder=LS.get('relais.folder','__all'),fTarget=null;
+const FCOL=['#fc1759','#b58cff','#ff8a5c','#5ad1ff','#ffd166','#7ee0a1','#fd3b3f','#e58cff'];
+const fcol=n=>{let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))>>>0;return FCOL[h%FCOL.length]};
+const curFolder=()=>folder==='__all'||folder==='__none'?null:folder;
+const PLAY='<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>';
 let device=LS.get('relais.device','');
 let seen=new Set(LS.get('relais.seen',[]));
 const saveSeen=()=>LS.set('relais.seen',[...seen].slice(-3000));
@@ -262,7 +330,7 @@ $('#signup').addEventListener('click',async()=>{const msg=$('#loginMsg');const e
  msg.textContent='Création…';const {data,error}=await sb.auth.signUp({email,password});
  if(error){msg.textContent=errMsg(error);return}
  msg.textContent=data.session?'':'Compte créé ! Clique sur le lien reçu par mail, puis reviens te connecter ici.'});
-$('#logout').addEventListener('click',async()=>{$('#ov').classList.remove('on');await sb.auth.signOut()});
+$('#logout').addEventListener('click',async()=>{$('#ov').classList.remove('on');closePlayer();await sb.auth.signOut()});
 
 let started=false;
 function showUser(u){
@@ -312,7 +380,7 @@ async function sendFile(f){
   const id=crypto.randomUUID();const path=`${user.id}/${id}/${safeName(f.name)}`;
   const up=await sb.storage.from(BUCKET).upload(path,f,{contentType:f.type||'application/octet-stream',upsert:false});
   if(up.error)throw up.error;
-  const ins=await sb.from('files').insert({id,name:f.name,size:f.size,mime:f.type||'',kind:kindOf(f.name,f.type),path,from_device:device});
+  const ins=await sb.from('files').insert({id,name:f.name,size:f.size,mime:f.type||'',kind:kindOf(f.name,f.type),path,from_device:device,folder:curFolder()});
   if(ins.error){await sb.storage.from(BUCKET).remove([path]);throw ins.error}
   seen.add(id);saveSeen();row.done(true,'Envoyé ✓');
  }catch(e){row.done(false,errMsg(e))}
@@ -321,7 +389,7 @@ async function sendFile(f){
 function ready(){if(!user)return false;if(!device){$('#ov').classList.add('on');return false}return true}
 $('#fileIn').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length||!ready())return;for(const f of fs)await sendFile(f);load()});
 $('#noteForm').addEventListener('submit',async e=>{e.preventDefault();const t=$('#noteIn').value.trim();if(!t||!ready())return;moving(true);
- const id=crypto.randomUUID();const {error}=await sb.from('files').insert({id,name:t.slice(0,60),text:t,size:t.length,kind:'note',from_device:device});
+ const id=crypto.randomUUID();const {error}=await sb.from('files').insert({id,name:t.slice(0,60),text:t,size:t.length,kind:'note',from_device:device,folder:curFolder()});
  moving(false);if(error){toast(errMsg(error),true);return}seen.add(id);saveSeen();$('#noteIn').value='';toast('Texte envoyé ✓');load()});
 
 /* ---------- récupération ---------- */
@@ -360,17 +428,53 @@ function row(it){
  else{
   if(src&&it.kind==='image'&&prev)media=`<div class="media"><img loading="lazy" src="${src}" alt="${esc(it.name)}"></div>`;
   else if(src&&it.kind==='video')media=`<div class="media"><video src="${src}#t=0.1" preload="metadata" controls playsinline></video></div>`;
-  else if(src&&it.kind==='audio')media=`<div class="media"><audio src="${src}" preload="none" controls></audio></div>`;
+  else if(it.kind==='audio'){const on=curId===it.id;media=`<button type="button" class="listen" data-a="listen">${on?`<span class="eq${aud.paused?' paused':''}"><i></i><i></i><i></i></span>${aud.paused?'En pause':'En lecture'}`:PLAY+'Écouter'}</button>`}
   acts=`<button type="button" class="main" data-a="save">Enregistrer</button>`;
  }
+ acts+=`<button type="button" data-a="folder">${it.folder?'Déplacer':'Ranger'}</button>`;
  acts+=confirmId===it.id?`<button type="button" class="sure" data-a="sure">Supprimer pour de bon</button><button type="button" data-a="cancel">Annuler</button>`:`<button type="button" class="del" data-a="del">Supprimer</button>`;
- return `<article class="item" data-id="${esc(it.id)}" style="--k:${col}"><div class="bar"></div><div>
-  <div class="meta"><span class="name">${esc(it.kind==='note'?'Texte':it.name)}</span><span class="tag">${lab}</span>${isNew?'<span class="badge">Nouveau</span>':''}
+ return `<article class="item${curId===it.id?' playing':''}" data-id="${esc(it.id)}" style="--k:${col}"><div class="bar"></div><div>
+  <div class="meta"><span class="name">${esc(it.kind==='note'?'Texte':it.name)}</span><span class="tag">${lab}</span>${it.folder?`<span class="fchip" style="--f:${fcol(it.folder)}">${esc(it.folder)}</span>`:''}${isNew?'<span class="badge">Nouveau</span>':''}
   <span class="sub">${it.kind==='note'?'':size(it.size||0)+' · '}${it.from_device===device?"envoyé d'ici":'depuis '+esc(it.from_device||'?')} · ${hm(it.created_at)}</span></div>
   ${media}<div class="acts">${acts}</div></div></article>`}
+const fmatch=i=>folder==='__all'||(folder==='__none'?!i.folder:i.folder===folder);
+const visible=()=>items.filter(i=>match(i)&&fmatch(i)&&(!q||String(i.name).toLowerCase().includes(q)||String(i.text||'').toLowerCase().includes(q)));
+let extraF=new Set(LS.get('relais.extraFolders',[]));
+const allFolders=()=>[...new Set([...items.map(i=>i.folder).filter(Boolean),...extraF])].sort((a,b)=>a.localeCompare(b,'fr'));
+function renderFolders(){
+ const fs=allFolders();
+ if(folder!=='__all'&&folder!=='__none'&&!fs.includes(folder)){folder='__all';LS.set('relais.folder',folder)}
+ const cnt=f=>items.filter(i=>f==='__none'?!i.folder:i.folder===f).length;
+ const b=(k,l,c,col)=>`<button type="button" data-fo="${esc(k)}" aria-pressed="${folder===k}"${col?` style="--f:${col}"`:''}>${col?'<i></i>':''}${esc(l)}${c!=null?` <small>${c}</small>`:''}</button>`;
+ $('#folders').innerHTML=b('__all','Tous',items.length)+fs.map(f=>b(f,f,cnt(f),fcol(f))).join('')+(fs.length&&cnt('__none')?b('__none','Sans dossier',cnt('__none')):'')+'<button type="button" class="new" data-fo="__new">+ Dossier</button>';
+ const cf=curFolder();$('#pickHint').textContent=cf?`Ira dans « ${cf} » · jusqu'à 50 Mo`:"Tous formats · jusqu'à 50 Mo par fichier";
+}
+$('#folders').addEventListener('click',e=>{const b=e.target.closest('[data-fo]');if(!b)return;const k=b.dataset.fo;
+ if(k==='__new'){openFolders(null);return}
+ folder=k;LS.set('relais.folder',k);render()});
+function openFolders(it){
+ fTarget=it;const fs=allFolders();
+ $('#ovFT').textContent=it?'Ranger dans…':'Nouveau dossier';
+ $('#ovFP').textContent=it?(it.kind==='note'?'Texte':it.name):'Crée un dossier : les prochains envois iront dedans tant qu’il est sélectionné.';
+ $('#fList').innerHTML=it?fs.map(f=>`<button type="button" data-pick="${esc(f)}" style="--f:${fcol(f)}" aria-current="${it.folder===f}"><i></i>${esc(f)}</button>`).join(''):'';
+ $('#fNone').hidden=!(it&&it.folder);$('#fIn').value='';$('#ovF').classList.add('on');
+}
+async function setFolder(it,f){
+ $('#ovF').classList.remove('on');
+ const {error}=await sb.from('files').update({folder:f}).eq('id',it.id);
+ if(error){toast(errMsg(error),true);return}
+ it.folder=f;if(f&&extraF.delete(f))LS.set('relais.extraFolders',[...extraF]);toast(f?`Rangé dans « ${f} »`:'Retiré du dossier');render();load()}
+$('#fList').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b&&fTarget)setFolder(fTarget,b.dataset.pick)});
+$('#fNone').addEventListener('click',()=>{if(fTarget)setFolder(fTarget,null)});
+$('#fForm').addEventListener('submit',e=>{e.preventDefault();const f=$('#fIn').value.trim().replace(/\s+/g,' ').slice(0,30);if(!f)return;
+ if(fTarget)setFolder(fTarget,f);else{$('#ovF').classList.remove('on');folder=f;LS.set('relais.folder',f);
+  extraF.add(f);LS.set('relais.extraFolders',[...extraF]);
+  render();toast(`Dossier « ${f} » prêt : envoie un fichier dedans`)}});
+$('#ovF').addEventListener('click',e=>{if(e.target.id==='ovF')$('#ovF').classList.remove('on')});
 function render(){
  if(!loaded)return;
- const list=items.filter(i=>match(i)&&(!q||String(i.name).toLowerCase().includes(q)||String(i.text||'').toLowerCase().includes(q)));
+ renderFolders();
+ const list=visible();
  const mine=items.filter(i=>i.from_device===device).length,other=items.length-mine;
  $('#cntA').textContent=mine+' envoi'+(mine>1?'s':'');$('#cntB').textContent=other+' envoi'+(other>1?'s':'');
  const vol=items.reduce((s,i)=>s+(i.kind==='note'?0:+i.size||0),0);
@@ -385,10 +489,73 @@ function render(){
 $('#list').addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');if(!b)return;const it=items.find(i=>i.id===b.closest('.item').dataset.id);if(!it)return;const a=b.dataset.a;
  if(a==='save')save(it,b);
+ else if(a==='listen'){if(curId===it.id)toggle();else playItem(it)}
+ else if(a==='folder')openFolders(it);
  else if(a==='copy')navigator.clipboard.writeText(it.text||'').then(()=>{toast('Copié ✓');markSeen(it.id)},()=>toast('Copie refusée : sélectionne le texte à la main.',true));
  else if(a==='del'){confirmId=it.id;render()}else if(a==='cancel'){confirmId=null;render()}
  else if(a==='sure'){confirmId=null;del(it)}
 });
+/* ---------- lecteur ---------- */
+const aud=$('#aud'),cv=$('#wave');let queue=[],qi=-1,curId=null,peaks={},raf=0;
+const tfmt=t=>{if(!isFinite(t))return'0:00';t=Math.floor(t);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+function playItem(it){queue=visible().filter(i=>i.kind==='audio');qi=queue.findIndex(i=>i.id===it.id);if(qi<0){queue=[it];qi=0}start()}
+async function start(){
+ const it=queue[qi];if(!it)return;curId=it.id;
+ let u=urls[it.path];
+ if(!u){const r=await sb.storage.from(BUCKET).createSignedUrl(it.path,60*60*6);u=r.data&&r.data.signedUrl;if(!u){toast('Son introuvable.',true);return}urls[it.path]=u}
+ aud.src=u;aud.play().catch(()=>{});
+ $('#pTitle').textContent=it.name.replace(/\.[^.]+$/,'');
+ $('#pSub').textContent=(it.folder?it.folder+' · ':'')+(queue.length>1?`${qi+1} / ${queue.length} · `:'')+(it.from_device===device?"envoyé d'ici":'depuis '+(it.from_device||'?'));
+ $('#player').hidden=false;document.body.classList.add('hasp');
+ if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:$('#pTitle').textContent,artist:'dilo',album:it.folder||'',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(e){}}
+ seen.add(it.id);saveSeen();render();draw();loadPeaks(it,u);
+}
+function toggle(){if(!aud.src)return;aud.paused?aud.play().catch(()=>{}):aud.pause()}
+function next(){if(qi<queue.length-1){qi++;start()}}
+function prev(){if(aud.currentTime>3||qi===0){aud.currentTime=0}else{qi--;start()}}
+function closePlayer(){aud.pause();aud.removeAttribute('src');curId=null;$('#player').hidden=true;document.body.classList.remove('hasp');if(loaded)render()}
+$('#pPlay').addEventListener('click',toggle);$('#pNext').addEventListener('click',next);$('#pPrev').addEventListener('click',prev);$('#pClose').addEventListener('click',closePlayer);
+function paintPlay(){$('#pPlay').innerHTML=aud.paused?PLAY:PAUSE;$('#pPlay').setAttribute('aria-label',aud.paused?'Lecture':'Pause');
+ const it=curId&&document.querySelector(`.item[data-id="${curId}"] .listen`);if(it)it.innerHTML=`<span class="eq${aud.paused?' paused':''}"><i></i><i></i><i></i></span>${aud.paused?'En pause':'En lecture'}`;
+ if('mediaSession' in navigator)navigator.mediaSession.playbackState=aud.paused?'paused':'playing'}
+paintPlay();
+aud.addEventListener('play',()=>{paintPlay();loop()});
+aud.addEventListener('pause',()=>{paintPlay();cancelAnimationFrame(raf);draw()});
+aud.addEventListener('ended',()=>{if(qi<queue.length-1)next();else{aud.currentTime=0;paintPlay();draw()}});
+aud.addEventListener('loadedmetadata',()=>{$('#pDur').textContent=tfmt(aud.duration);draw()});
+aud.addEventListener('timeupdate',()=>{$('#pCur').textContent=tfmt(aud.currentTime)});
+aud.addEventListener('error',()=>{if(curId)toast('Lecture impossible pour ce fichier.',true)});
+function loop(){draw();raf=requestAnimationFrame(loop)}
+function draw(){
+ const w=cv.clientWidth,h=cv.clientHeight,d=window.devicePixelRatio||1;if(!w)return;
+ if(cv.width!==Math.round(w*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+ const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);
+ const p=peaks[curId],step=4,n=Math.floor(w/step),prog=aud.duration?aud.currentTime/aud.duration:0;
+ for(let i=0;i<n;i++){
+  const v=p?p[Math.floor(i*p.length/n)]:.18+.12*Math.abs(Math.sin(i*.55))*Math.abs(Math.cos(i*.13));
+  const bh=Math.max(3,v*h);c.fillStyle=i/n<prog?'#fc1759':'rgba(251,244,250,.25)';
+  c.beginPath();c.roundRect?c.roundRect(i*step,(h-bh)/2,2.6,bh,1.3):c.rect(i*step,(h-bh)/2,2.6,bh);c.fill()}
+}
+new ResizeObserver(()=>draw()).observe(cv);
+async function loadPeaks(it,u){
+ if(peaks[it.id]||(+it.size||0)>60*1024*1024)return;
+ try{
+  const buf=await (await fetch(u)).arrayBuffer();
+  const AC=window.AudioContext||window.webkitAudioContext;const ac=new AC();
+  const ab=await new Promise((res,rej)=>{const pr=ac.decodeAudioData(buf,res,rej);if(pr&&pr.then)pr.then(res,rej)});
+  const ch=ab.getChannelData(0),B=240,size=Math.floor(ch.length/B),out=new Array(B);let mx=0;
+  for(let b=0;b<B;b++){let m=0;for(let i=b*size,e=i+size;i<e;i+=16){const v=Math.abs(ch[i]);if(v>m)m=v}out[b]=m;if(m>mx)mx=m}
+  peaks[it.id]=out.map(v=>mx?Math.pow(v/mx,.8):0);ac.close&&ac.close();if(curId===it.id)draw();
+ }catch(e){}
+}
+let dragging=false;
+const seek=e=>{const r=cv.getBoundingClientRect();if(aud.duration){aud.currentTime=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))*aud.duration;$('#pCur').textContent=tfmt(aud.currentTime);draw()}};
+cv.addEventListener('pointerdown',e=>{dragging=true;cv.setPointerCapture(e.pointerId);seek(e)});
+cv.addEventListener('pointermove',e=>{if(dragging)seek(e)});
+cv.addEventListener('pointerup',()=>dragging=false);
+if('mediaSession' in navigator){const ms=navigator.mediaSession,H=(a,f)=>{try{ms.setActionHandler(a,f)}catch(e){}};
+ H('play',()=>aud.play());H('pause',()=>aud.pause());H('nexttrack',next);H('previoustrack',prev);
+ H('seekto',d=>{if(d.seekTime!=null)aud.currentTime=d.seekTime});}
 }
 </script>
 </body>
