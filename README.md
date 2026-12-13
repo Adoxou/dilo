@@ -1,22 +1,28 @@
-# dilo
+<p align="center"><img src="icon-192.png" width="96" alt="Logo dilo"></p>
 
-Appli perso pour envoyer des fichiers entre mes deux iPhone, avec historique.
-Hébergée gratuitement sur GitHub Pages, fichiers stockés sur Supabase (offre gratuite).
+<h1 align="center">dilo.</h1>
 
-## Aperçu
+<p align="center">Envoie un fichier depuis un iPhone, retrouve-le sur l'autre.<br>Photos, vidéos, sons, PDF, textes : tout passe, et tout reste dans l'historique.</p>
 
-| | |
-|---|---|
-| ![Connexion](screens/dilo-01.png) | ![Accueil](screens/dilo-02.png) |
-| ![Historique](screens/dilo-03.png) | ![Envoi](screens/dilo-04.png) |
-| ![Choix de l'iPhone](screens/dilo-05.png) | |
+<table>
+<tr>
+<td align="center" width="33%" valign="top"><img src="screen-1-connexion.png" width="230" alt="Écran de connexion"><br><b>Un compte, deux iPhone</b><br><sub>Tu te connectes une fois sur chaque appareil. Tout est synchronisé et reste privé.</sub></td>
+<td align="center" width="33%" valign="top"><img src="screen-2-accueil.png" width="230" alt="Accueil"><br><b>Envoie n'importe quoi</b><br><sub>Un bouton pour envoyer un ou plusieurs fichiers, tous formats, jusqu'à 50 Mo chacun. Ou un simple texte, un lien.</sub></td>
+<td align="center" width="33%" valign="top"><img src="screen-3-historique.png" width="230" alt="Historique"><br><b>Tout l'historique</b><br><sub>Aperçu des photos et vidéos, écoute des sons, filtres, recherche, et un badge « Nouveau » sur ce qui arrive de l'autre iPhone.</sub></td>
+</tr>
+<tr>
+<td align="center" valign="top"><img src="screen-4-envoi.png" width="230" alt="Envoi en cours"><br><b>Ça part en direct</b><br><sub>La ligne s'anime pendant l'envoi, et le fichier apparaît sur l'autre iPhone en quelques secondes.</sub></td>
+<td align="center" valign="top"><img src="screen-5-iphone.png" width="230" alt="Choix de l'iPhone"><br><b>Chaque iPhone a son nom</b><br><sub>Tu choisis une fois quel iPhone tu tiens, et tu sais toujours d'où vient chaque fichier.</sub></td>
+<td align="center" valign="top"><br><br><br><b>Et aussi</b><br><sub>Une intro animée au lancement, une vraie icône sur l'écran d'accueil, l'ouverture en plein écran, et le partage iOS pour enregistrer dans Fichiers ou Photos.</sub></td>
+</tr>
+</table>
 
-Les captures brutes au format iPhone sont dans le dossier [`screens/`](screens/).
+---
 
 ## Installation (≈ 15 min, une seule fois)
 
 ### 1. Supabase (le stockage)
-1. Crée un compte gratuit sur https://supabase.com → **New project** (nom : `relais`, région : Paris / Europe).
+1. Crée un compte gratuit sur https://supabase.com → **New project** (nom : `dilo`, région : Paris / Europe).
    Note bien le mot de passe de la base, même si on ne s'en servira pas.
 2. Une fois le projet prêt : menu de gauche **SQL Editor** → **New query** → colle tout le contenu de `setup.sql` → **Run**.
    Ça doit afficher « Success ».
