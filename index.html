@@ -251,8 +251,9 @@ $('#signup').addEventListener('click',async()=>{const msg=$('#loginMsg');const e
  msg.textContent=data.session?'':'Compte créé ! Clique sur le lien reçu par mail, puis reviens te connecter ici.'});
 $('#logout').addEventListener('click',async()=>{$('#ov').classList.remove('on');await sb.auth.signOut()});
 
+let started=false;
 function showUser(u){
- if((u&&u.id)===(user&&user.id))return;user=u;
+ if(started&&(u&&u.id)===(user&&user.id))return;started=true;user=u;
  $('#login').hidden=!!user;$('#app').hidden=!user;
  if(chan){sb.removeChannel(chan);chan=null}
  if(user){if(!device)$('#ov').classList.add('on');paintDevice();load();
