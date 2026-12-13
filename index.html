@@ -126,9 +126,22 @@ header .dot{color:#fff}
 .toast.on{opacity:1}
 .toast.bad{background:var(--red);color:#fff}
 .toast{box-shadow:0 10px 30px rgba(0,0,0,.4)}
+/* intro */
+#splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--grad);background-size:170% 170%;background-position:0% 0%;animation:spBg 1.8s ease forwards,spOut .35s ease 1.6s forwards;cursor:pointer}
+@keyframes spBg{to{background-position:100% 100%}}
+@keyframes spOut{to{opacity:0;visibility:hidden}}
+.sp-logo{display:flex;align-items:flex-end;font:700 88px/1 Poppins,system-ui,sans-serif;color:#fff;letter-spacing:-.04em}
+.sp-l{display:inline-block;opacity:0;transform:translateY(.45em);filter:blur(8px);animation:spIn .55s cubic-bezier(.2,.8,.2,1) calc(var(--i)*70ms) forwards}
+@keyframes spIn{to{opacity:1;transform:none;filter:blur(0)}}
+.sp-dot{width:.2em;height:.2em;border-radius:50%;background:#fc1759;box-shadow:0 0 30px rgba(252,23,89,.8);margin:0 0 .09em .05em;opacity:0;transform:translateY(-4em);animation:spDrop .6s cubic-bezier(.34,1.7,.5,1) .45s forwards,spPop .45s cubic-bezier(.7,0,.3,1) 1.2s forwards}
+@keyframes spDrop{from{opacity:1;transform:translateY(-4em)}to{opacity:1;transform:none}}
+@keyframes spPop{from{opacity:1;transform:scale(1)}to{opacity:1;transform:scale(130)}}
+@media (prefers-reduced-motion:reduce){#splash{display:none}}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><div class="sp-logo"><span class="sp-l" style="--i:0">d</span><span class="sp-l" style="--i:1">i</span><span class="sp-l" style="--i:2">l</span><span class="sp-l" style="--i:3">o</span><span class="sp-dot"></span></div></div>
+<script>{const sp=document.getElementById('splash');const end=()=>sp&&sp.remove();sp.addEventListener('click',end);setTimeout(end,2100)}</script>
 
 <!-- Connexion -->
 <section class="login" id="login" hidden>
