@@ -3,6 +3,16 @@
 Appli perso pour envoyer des fichiers entre mes deux iPhone, avec historique.
 Hébergée gratuitement sur GitHub Pages, fichiers stockés sur Supabase (offre gratuite).
 
+## Aperçu
+
+| | |
+|---|---|
+| ![Connexion](screens/dilo-01.png) | ![Accueil](screens/dilo-02.png) |
+| ![Historique](screens/dilo-03.png) | ![Envoi](screens/dilo-04.png) |
+| ![Choix de l'iPhone](screens/dilo-05.png) | |
+
+Les captures brutes au format iPhone sont dans le dossier [`screens/`](screens/).
+
 ## Installation (≈ 15 min, une seule fois)
 
 ### 1. Supabase (le stockage)
