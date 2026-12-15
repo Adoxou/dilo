@@ -833,7 +833,8 @@ function mountApp(a){
  const v=$('#v-'+a.id);if(v.dataset.ready)return;const u=appUrl(a);
  if(!u){v.classList.remove('appview');v.innerHTML=`<div class="wrap appset"><h2>${esc(a.name)}</h2><p>Colle l'adresse de ton appli ${esc(a.name)} pour l'afficher ici.</p><form data-setapp="${esc(a.id)}"><input type="url" placeholder="https://…" aria-label="Adresse de l'appli" required><button type="submit">OK</button></form></div>`;return}
  v.classList.add('appview');v.dataset.ready='1';
- v.innerHTML=`<iframe src="${esc(u)}" title="${esc(a.name)}" allow="geolocation; clipboard-write; autoplay"></iframe>`;
+ let src=u;try{const x=new URL(u);x.searchParams.set('theme','dilo');src=x.href}catch(e){}
+ v.innerHTML=`<iframe src="${esc(src)}" title="${esc(a.name)}" allow="geolocation; clipboard-write; autoplay"></iframe>`;
 }
 $('#appviews').addEventListener('submit',e=>{const f=e.target.closest('[data-setapp]');if(!f)return;e.preventDefault();const u=f.querySelector('input').value.trim();
  if(!/^https:\/\//.test(u)){toast("L'adresse doit commencer par https://",true);return}
