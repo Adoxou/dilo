@@ -2,7 +2,7 @@
 
 <h1 align="center">dilo.</h1>
 
-<p align="center">Envoie un fichier depuis un iPhone, retrouve-le sur l'autre.<br>Photos, vidéos, sons, PDF, textes : tout passe, et tout reste dans l'historique.</p>
+<p align="center">Envoie un fichier depuis un appareil, retrouve-le sur les autres.<br>Photos, vidéos, sons, PDF, textes : tout passe, et tout reste dans l'historique.</p>
 
 <table>
 <tr>
