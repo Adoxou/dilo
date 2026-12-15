@@ -35,7 +35,24 @@ header h1{font-size:36px;letter-spacing:-.03em}
 .dot{color:var(--pink)}
 header .dot{color:#fff}
 .chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:15px}
-.chip i{width:10px;height:10px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 2px #fff}
+.chip svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.devlist{display:grid;gap:8px;max-height:40vh;overflow:auto}
+.dev{display:flex;align-items:center;gap:12px;padding:0 6px 0 14px;min-height:56px;border-radius:16px;background:var(--card);border:2px solid transparent}
+.dev.cur{border-color:var(--pink);background:color-mix(in srgb,var(--pink) 12%,var(--card))}
+.dev .pick{flex:1;display:flex;align-items:center;gap:12px;background:none;min-height:52px;padding:0;text-align:left;font-size:17px;border-radius:0}
+.dev svg{flex:none;width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dev.cur svg{stroke:var(--pink)}
+.dev small{display:block;font-size:12px;color:var(--mut);font-weight:500}
+.dev .rm{flex:none;width:40px;height:40px;min-height:0;padding:0;background:none;color:var(--mut);font-size:20px}
+.sheet .dev .pick{width:auto;justify-content:flex-start;background:none;min-height:52px;border-radius:0;padding:0}
+.sheet .dev .rm{width:40px;min-height:0;background:none;border-radius:12px;text-align:center;justify-content:center;display:grid;place-items:center}
+.addev{display:grid;gap:10px;padding:14px;border-radius:18px;border:2px dashed var(--rule)}
+.addev b{font-size:15px}
+.types{display:flex;flex-wrap:wrap;gap:6px}
+.sheet .types button{width:auto;min-height:38px;border-radius:999px;font-size:14px;padding:0 14px;display:inline-flex;align-items:center;gap:6px;background:var(--card)}
+.sheet .types button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sheet .types button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sheet{max-height:92vh;overflow:auto}
 
 /* connexion */
 .login{min-height:100svh;display:grid;place-items:center;background:var(--grad);color:#fff;padding:24px 16px calc(24px + env(safe-area-inset-bottom))}
@@ -280,7 +297,7 @@ body.hasp .appview{bottom:calc(var(--tb) + 170px + env(safe-area-inset-bottom))}
 <section class="login" id="login" hidden>
   <form id="loginForm">
     <h1>dilo<span class="dot">.</span></h1>
-    <p>Connecte-toi avec le même compte sur tes deux iPhone.</p>
+    <p>Connecte-toi avec le même compte sur tous tes appareils.</p>
     <input id="email" type="email" autocomplete="username" placeholder="E-mail" required>
     <input id="pass" type="password" autocomplete="current-password" placeholder="Mot de passe (6 caractères min.)" minlength="6" required>
     <button type="submit">Se connecter</button>
@@ -294,7 +311,7 @@ body.hasp .appview{bottom:calc(var(--tb) + 170px + env(safe-area-inset-bottom))}
 <header><div class="wrap">
   <h1>dilo<span class="dot">.</span></h1>
   <div class="appacts" id="appActs" hidden><button type="button" id="appReload">Recharger</button><a id="appOpen" href="#" target="_blank" rel="noopener">Ouvrir à part</a></div>
-  <button class="chip" id="devBtn" type="button"><i></i><span id="devName">Choisir cet iPhone</span></button>
+  <button class="chip" id="devBtn" type="button"><span id="devIco"></span><span id="devName">Choisir cet appareil</span></button>
 </div></header>
 
 <main class="view" id="v-accueil" hidden><div class="wrap home">
@@ -319,8 +336,8 @@ body.hasp .appview{bottom:calc(var(--tb) + 170px + env(safe-area-inset-bottom))}
     <circle cx="570" cy="80" r="17" fill="var(--bg)" stroke="#7b2fd6" stroke-width="7"/>
   </svg>
   <div class="stations">
-    <div><b id="stA">Cet iPhone</b><span id="cntA">—</span></div>
-    <div><b id="stB">L'autre iPhone</b><span id="cntB">—</span></div>
+    <div><b id="stA">Cet appareil</b><span id="cntA">—</span></div>
+    <div><b id="stB">Tes autres appareils</b><span id="cntB">—</span></div>
   </div>
   <div class="send">
     <label class="pick">
@@ -333,7 +350,7 @@ body.hasp .appview{bottom:calc(var(--tb) + 170px + env(safe-area-inset-bottom))}
       <button type="submit">Envoyer</button>
     </form>
     <div class="queue" id="queue"></div>
-    <div class="notifcard" id="notifCard" hidden><span>Sois prévenu sur l'autre iPhone quand tu envoies quelque chose.</span><button type="button" id="notifOn">Activer</button><button type="button" class="x" id="notifX" aria-label="Plus tard">✕</button></div>
+    <div class="notifcard" id="notifCard" hidden><span>Sois prévenu sur tes autres appareils quand tu envoies quelque chose.</span><button type="button" id="notifOn">Activer</button><button type="button" class="x" id="notifX" aria-label="Plus tard">✕</button></div>
   </div>
 </div></section>
 
@@ -367,11 +384,14 @@ body.hasp .appview{bottom:calc(var(--tb) + 170px + env(safe-area-inset-bottom))}
 </div>
 
 <div class="ov" id="ov"><div class="sheet" role="dialog" aria-labelledby="ovT">
-  <h3 id="ovT">C'est quel iPhone ?</h3>
-  <p>Pour savoir d'où vient chaque fichier. Une fois par appareil.</p>
-  <button type="button" data-dev="iPhone 17">iPhone 17</button>
-  <button type="button" data-dev="iPhone 15 Pro Max">iPhone 15 Pro Max</button>
-  <form class="row" id="devForm"><input id="devIn" placeholder="Autre nom…" aria-label="Autre nom"><button type="submit">OK</button></form>
+  <h3 id="ovT">Tes appareils</h3>
+  <p>Touche celui que tu tiens en main. Chaque envoi indique de quel appareil il vient.</p>
+  <div class="devlist" id="devList"></div>
+  <form class="addev" id="devForm">
+    <b>Ajouter un appareil</b>
+    <div class="types" id="devTypes"></div>
+    <div class="row"><input id="devIn" maxlength="30" placeholder="Nom (ex : MacBook Air, PC du taf)" aria-label="Nom de l'appareil" autocomplete="off"><button type="submit">Ajouter</button></div>
+  </form>
   <button type="button" class="notif" id="notifBtn">Notifications : …</button>
   <button type="button" class="out" id="logout">Se déconnecter</button>
 </div></div>
@@ -466,7 +486,7 @@ function showUser(u){
  if(started&&(u&&u.id)===(user&&user.id))return;started=true;user=u;
  $('#login').hidden=!!user;$('#app').hidden=!user;
  if(chan){sb.removeChannel(chan);chan=null}
- if(user){if(!device)$('#ov').classList.add('on');paintDevice();load();loadTodos();paintNotif();
+ if(user){if(!device)openDevices();paintDevice();load();loadTodos();paintNotif();
   chan=sb.channel('dilo-live').on('postgres_changes',{event:'*',schema:'public',table:'files'},()=>load()).on('postgres_changes',{event:'*',schema:'public',table:'todos'},()=>loadTodos()).subscribe()}
  else{items=[];loaded=false;todos=[];tdLoaded=false}
 }
@@ -488,12 +508,53 @@ async function load(){
 }
 
 /* ---------- appareil ---------- */
-function setDevice(n){n=n.trim();if(!n)return;device=n;LS.set('relais.device',n);$('#ov').classList.remove('on');paintDevice();render();syncPushDevice()}
-function paintDevice(){$('#devName').textContent=device||'Choisir cet iPhone';$('#stA').textContent=device||'Cet iPhone';
- const others=[...new Set(items.map(i=>i.from_device).filter(f=>f&&f!==device))];$('#stB').textContent=others[0]||"L'autre iPhone"}
-$('#devBtn').addEventListener('click',()=>$('#ov').classList.add('on'));
-$('#ov').addEventListener('click',e=>{const b=e.target.closest('[data-dev]');if(b)setDevice(b.dataset.dev);else if(e.target.id==='ov'&&device)$('#ov').classList.remove('on')});
-$('#devForm').addEventListener('submit',e=>{e.preventDefault();setDevice($('#devIn').value)});
+const DTYPES=[['iphone','iPhone','<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>'],['ipad','iPad','<rect x="4.5" y="2.5" width="15" height="19" rx="2.5"/><path d="M11 18.5h2"/>'],['mac','Mac','<rect x="4" y="5" width="16" height="10.5" rx="1.5"/><path d="M2 19h20"/>'],['pc','PC','<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/>'],['android','Android','<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10 5h4"/>'],['autre','Autre','<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="12" r=".8"/><circle cx="12" cy="12" r=".8"/><circle cx="15.5" cy="12" r=".8"/>']];
+const dIcon=t=>`<svg viewBox="0 0 24 24">${(DTYPES.find(d=>d[0]===t)||DTYPES[5])[2]}</svg>`;
+const guessType=n=>/ipad/i.test(n)?'ipad':/iphone/i.test(n)?'iphone':/mac|imac/i.test(n)?'mac':/android|pixel|galaxy|samsung|xiaomi/i.test(n)?'android':/\bpc\b|windows|ordi|desktop/i.test(n)?'pc':'autre';
+let devType=LS.get('relais.deviceType','')||(device?guessType(device):'iphone');
+const metaDevs=()=>((user&&user.user_metadata&&user.user_metadata.devices)||[]).filter(d=>d&&d.name);
+function devList(){
+ const m=new Map();
+ for(const d of metaDevs())m.set(d.name,{name:d.name,type:d.type||guessType(d.name)});
+ for(const i of items)if(i.from_device&&!m.has(i.from_device)&&!(user&&user.user_metadata&&(user.user_metadata.hiddenDevices||[]).includes(i.from_device)))m.set(i.from_device,{name:i.from_device,type:guessType(i.from_device)});
+ if(device&&!m.has(device))m.set(device,{name:device,type:devType});
+ return [...m.values()];
+}
+async function saveDevs(list,hidden){
+ const data={devices:list.map(d=>({name:d.name,type:d.type}))};if(hidden)data.hiddenDevices=hidden;
+ const {data:r,error}=await sb.auth.updateUser({data});
+ if(error){toast(errMsg(error),true);return false}
+ if(r&&r.user)user=r.user;return true;
+}
+function setDevice(n,type){n=String(n||'').trim();if(!n)return;device=n;LS.set('relais.device',n);
+ devType=type||(devList().find(d=>d.name===n)||{}).type||guessType(n);LS.set('relais.deviceType',devType);
+ $('#ov').classList.remove('on');paintDevice();render();syncPushDevice()}
+function paintDevice(){
+ $('#devName').textContent=device||'Choisir cet appareil';$('#devIco').innerHTML=dIcon(devType);$('#stA').textContent=device||'Cet appareil';
+ const others=[...new Set(items.map(i=>i.from_device).filter(f=>f&&f!==device))];
+ $('#stB').textContent=others.length>1?`${others.length} autres appareils`:others[0]||'Tes autres appareils';
+}
+let newType=devType||'iphone';
+function paintSheet(){
+ const L=devList();
+ $('#devList').innerHTML=L.length?L.map(d=>`<div class="dev${d.name===device?' cur':''}"><button type="button" class="pick" data-dev="${esc(d.name)}">${dIcon(d.type)}<span>${esc(d.name)}${d.name===device?'<small>Cet appareil</small>':''}</span></button>${d.name===device?'':`<button type="button" class="rm" data-rm="${esc(d.name)}" aria-label="Retirer ${esc(d.name)}">×</button>`}</div>`).join(''):'<p class="hempty">Aucun appareil pour l\'instant : ajoute celui-ci juste en dessous.</p>';
+ $('#devTypes').innerHTML=DTYPES.map(([k,l])=>`<button type="button" data-ty="${k}" aria-pressed="${k===newType}">${dIcon(k)}${l}</button>`).join('');
+}
+async function openDevices(){paintSheet();$('#ov').classList.add('on');
+ try{const {data}=await sb.auth.getUser();if(data&&data.user){user=data.user;paintSheet()}}catch(e){}}
+$('#devBtn').addEventListener('click',openDevices);
+$('#ov').addEventListener('click',async e=>{
+ const ty=e.target.closest('[data-ty]');if(ty){newType=ty.dataset.ty;paintSheet();return}
+ const rm=e.target.closest('[data-rm]');
+ if(rm){const n=rm.dataset.rm;if(rm.dataset.sure!=='1'){rm.dataset.sure='1';rm.textContent='Sûr ?';rm.style.width='auto';rm.style.padding='0 10px';setTimeout(()=>{if(rm.isConnected){rm.dataset.sure='';rm.textContent='×';rm.style.width='';rm.style.padding=''}},3000);return}
+  const hidden=[...new Set([...((user.user_metadata||{}).hiddenDevices||[]),n])];
+  if(await saveDevs(devList().filter(d=>d.name!==n),hidden)){paintSheet();paintDevice()}return}
+ const b=e.target.closest('[data-dev]');if(b){setDevice(b.dataset.dev);return}
+ if(e.target.id==='ov'&&device)$('#ov').classList.remove('on')});
+$('#devForm').addEventListener('submit',async e=>{e.preventDefault();const n=$('#devIn').value.trim().replace(/\s+/g,' ');if(!n)return;
+ const L=devList().filter(d=>d.name!==n);L.push({name:n,type:newType});
+ const hidden=((user.user_metadata||{}).hiddenDevices||[]).filter(x=>x!==n);
+ if(await saveDevs(L,hidden)){$('#devIn').value='';setDevice(n,newType);toast(`« ${n} » ajouté ✓`)}});
 
 /* ---------- envoi ---------- */
 let busy=0;function moving(on){busy+=on?1:-1;$('#lineSvg').classList.toggle('go',busy>0)}
@@ -515,7 +576,7 @@ async function sendFile(f){
  }catch(e){row.done(false,errMsg(e))}
  moving(false);
 }
-function ready(){if(!user)return false;if(!device){$('#ov').classList.add('on');return false}return true}
+function ready(){if(!user)return false;if(!device){openDevices();return false}return true}
 $('#fileIn').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length||!ready())return;for(const f of fs)await sendFile(f);load()});
 $('#noteForm').addEventListener('submit',async e=>{e.preventDefault();const t=$('#noteIn').value.trim();if(!t||!ready())return;moving(true);
  const id=crypto.randomUUID();const {error}=await sb.from('files').insert({id,name:t.slice(0,60),text:t,size:t.length,kind:'note',from_device:device,folder:curFolder()});
@@ -804,7 +865,7 @@ function renderHome(){
  if(loaded){
   const rec=items.filter(i=>i.from_device!==device).slice(0,4);
   $('#homeRecv').innerHTML=rec.length?rec.map(i=>{const col=(KIND[i.kind]||KIND.other)[1];const isNew=!seen.has(i.id);
-   return `<button type="button" class="recv" data-go="transferts" style="--k:${col}"><i><svg viewBox="0 0 24 24">${KICON[i.kind]||KICON.file}</svg></i><span><b>${esc(i.kind==='note'?(i.text||'').split('\n')[0]:i.name)}</b><small>${esc(dayLabel(i.created_at))} · ${hm(i.created_at)} · depuis ${esc(i.from_device||'?')}</small></span>${isNew?'<span class="badge">Nouveau</span>':''}</button>`}).join(''):`<p class="hempty">Rien reçu de l'autre iPhone pour l'instant.</p>`;
+   return `<button type="button" class="recv" data-go="transferts" style="--k:${col}"><i><svg viewBox="0 0 24 24">${KICON[i.kind]||KICON.file}</svg></i><span><b>${esc(i.kind==='note'?(i.text||'').split('\n')[0]:i.name)}</b><small>${esc(dayLabel(i.created_at))} · ${hm(i.created_at)} · depuis ${esc(i.from_device||'?')}</small></span>${isNew?'<span class="badge">Nouveau</span>':''}</button>`}).join(''):`<p class="hempty">Rien reçu de tes autres appareils pour l'instant.</p>`;
  }
 }
 const homeApp=APPS[0];
@@ -848,7 +909,7 @@ async function enablePush(){
  paintNotif();
 }
 async function syncPushDevice(){const s=await currentSub();if(s&&user)await sb.from('push_subs').update({device}).eq('endpoint',s.endpoint)}
-async function testPush(){const r=swReg||await navigator.serviceWorker.getRegistration();if(r)r.showNotification('dilo',{body:"Les notifications marchent : tu seras prévenu quand l'autre iPhone envoie quelque chose.",icon:'icon-192.png'})}
+async function testPush(){const r=swReg||await navigator.serviceWorker.getRegistration();if(r)r.showNotification('dilo',{body:"Les notifications marchent : tu seras prévenu quand un autre appareil envoie quelque chose.",icon:'icon-192.png'})}
 $('#notifBtn').addEventListener('click',async()=>{const on=Notification.permission==='granted'&&!!(await currentSub());on?testPush():enablePush()});
 $('#notifOn').addEventListener('click',enablePush);
 $('#notifX').addEventListener('click',()=>{LS.set('dilo.notifLater',Date.now()+7*864e5);$('#notifCard').hidden=true});
