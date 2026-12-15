@@ -2,20 +2,24 @@
 
 <h1 align="center">dilo.</h1>
 
-<p align="center">Envoie un fichier depuis un appareil, retrouve-le sur les autres.<br>Photos, vidéos, sons, PDF, textes : tout passe, et tout reste dans l'historique.</p>
+<p align="center"><b>Tout passe, d'un appareil à l'autre.</b><br>Fichiers, textes, tâches et musique, synchronisés entre ton iPhone, ton Mac et ton PC, dans une appli en verre façon iOS 26.</p>
+
+<p align="center"><a href="dilo-spot.mp4"><img src="spot-apercu.jpg" width="760" alt="Regarder le spot de dilo"></a><br><sub>▶ Clique pour regarder le spot (39 s, 1080p, 60 i/s)</sub></p>
 
 <table>
 <tr>
-<td align="center" width="33%" valign="top"><img src="screen-1-connexion.png" width="230" alt="Écran de connexion"><br><b>Un compte, deux iPhone</b><br><sub>Tu te connectes une fois sur chaque appareil. Tout est synchronisé et reste privé.</sub></td>
-<td align="center" width="33%" valign="top"><img src="screen-2-accueil.png" width="230" alt="Accueil"><br><b>Envoie n'importe quoi</b><br><sub>Un bouton pour envoyer un ou plusieurs fichiers, tous formats, jusqu'à 50 Mo chacun. Ou un simple texte, un lien.</sub></td>
-<td align="center" width="33%" valign="top"><img src="screen-3-historique.png" width="230" alt="Historique"><br><b>Tout l'historique</b><br><sub>Aperçu des photos et vidéos, écoute des sons, filtres, recherche, et un badge « Nouveau » sur ce qui arrive de l'autre iPhone.</sub></td>
+<td align="center" width="33%" valign="top"><img src="screen-1-accueil.png" width="230" alt="Accueil"><br><b>Ta journée d'un coup d'œil</b><br><sub>L'accueil réunit tes tâches du jour, les derniers fichiers reçus et des raccourcis pour envoyer, écrire ou ajouter une tâche.</sub></td>
+<td align="center" width="33%" valign="top"><img src="screen-2-transferts.png" width="230" alt="Transferts"><br><b>Envoie n'importe quoi</b><br><sub>Dépose ou choisis tes fichiers (tous formats, jusqu'à 50 Mo), ou envoie un simple texte ou un lien. Tes appareils sont en haut, avec leurs envois.</sub></td>
+<td align="center" width="33%" valign="top"><img src="screen-3-lecteur.png" width="230" alt="Historique et lecteur"><br><b>Historique et lecteur</b><br><sub>Dossiers, filtres et recherche. Les sons se lisent avec leur forme d'onde, à la suite, et se pilotent depuis l'écran verrouillé.</sub></td>
 </tr>
 <tr>
-<td align="center" valign="top"><img src="screen-4-envoi.png" width="230" alt="Envoi en cours"><br><b>Ça part en direct</b><br><sub>La ligne s'anime pendant l'envoi, et le fichier apparaît sur l'autre iPhone en quelques secondes.</sub></td>
-<td align="center" valign="top"><img src="screen-5-iphone.png" width="230" alt="Choix de l'iPhone"><br><b>Chaque iPhone a son nom</b><br><sub>Tu choisis une fois quel iPhone tu tiens, et tu sais toujours d'où vient chaque fichier.</sub></td>
-<td align="center" valign="top"><br><br><br><b>Et aussi</b><br><sub>Un accueil avec tes tâches du jour et les derniers reçus, Une to-do list synchronisée, ton appli Bus 43 en onglet, des notifications quand l'autre iPhone envoie quelque chose, Des dossiers pour ranger tes envois (Beats, Taf…), un lecteur de musique avec forme d'onde et lecture à la suite, une intro animée au lancement, une vraie icône sur l'écran d'accueil, l'ouverture en plein écran, et le partage iOS pour enregistrer dans Fichiers ou Photos.</sub></td>
+<td align="center" valign="top"><img src="screen-4-taches.png" width="230" alt="Tâches"><br><b>Organise ta journée</b><br><sub>Une to-do avec échéances (aujourd'hui, demain, une date), rangée en En retard / Aujourd'hui / Plus tard, synchronisée partout.</sub></td>
+<td align="center" valign="top"><img src="screen-5-appareils.png" width="230" alt="Tes appareils"><br><b>Tous tes appareils</b><br><sub>iPhone, iPad, Mac, PC, Android : ajoute-les avec leur nom, et chaque envoi indique d'où il vient.</sub></td>
+<td align="center" valign="top"><img src="screen-6-notification.png" width="230" alt="Notification"><br><b>Prévenu aussitôt</b><br><sub>Quand un appareil envoie quelque chose, les autres reçoivent une notification, même verrouillés.</sub></td>
 </tr>
 </table>
+
+<p align="center"><sub>Et aussi : l'appli Bus 43 en onglet, une intro animée, l'ouverture en plein écran avec sa propre icône, et l'enregistrement dans Fichiers ou Photos via le partage iOS.</sub></p>
 
 ---
 
