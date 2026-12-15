@@ -4,7 +4,7 @@
 
 <p align="center"><b>Tout passe, d'un appareil à l'autre.</b><br>Fichiers, textes, tâches et musique, synchronisés entre ton iPhone, ton Mac et ton PC, dans une appli en verre façon iOS 26.</p>
 
-<p align="center"><img src="spot.gif" width="760" alt="Spot de présentation de dilo"><br><sub><a href="dilo-spot.mp4">▶ Regarder le spot complet (vidéo HD, 39 s, 60 i/s)</a></sub></p>
+<p align="center"><img src="spot-intro.gif" width="760" alt="Spot de présentation de dilo"><br><sub><a href="dilo-spot.mp4">▶ Regarder le spot complet (vidéo HD, 39 s, 60 i/s)</a></sub></p>
 
 <table>
 <tr>
